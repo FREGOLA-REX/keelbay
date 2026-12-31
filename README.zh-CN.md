@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/TypeScript-strict-5887b7?logo=typescript&logoColor=white" alt="TypeScript strict">
   <img src="https://img.shields.io/badge/UI-native%20TS%20%C2%B7%200%20frameworks-272e31" alt="原生 TypeScript 界面">
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux-899095" alt="macOS 与 Linux">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-272e31" alt="MIT 许可证"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-272e31" alt="AGPL-3.0 许可证"></a>
 </p>
 
 <p align="center">
@@ -64,35 +64,35 @@ npm run up
 
 ## 核心优势
 
-- **默认隔离的 Git Worktree。** 每步任务都在独立分支和工作目录中并行执行，避免多 Agent 相互覆盖修改；自动保护未提交与未验收的工作树，高亮 Diff 紧贴交付成果同屏展示。
-- **针对精确字节的独立盲审。** 独立审阅者完整通读原件后直接签收精确 SHA-256 哈希，既不靠口头复述也不重写文件；旧版本或篡改内容自动拒收，导出的审阅快照自动脱敏各类密钥凭据。
-- **交付优先、无弹窗嵌套的工作台。** 交付成果、结构化审阅结论、实时 Diff、侧边多标签阅读器与零副作用**只读旁问**同屏协作。使用纯原生 TypeScript 编写，零前端框架负担，支持键盘快捷导航（`⌘K`、`1`–`4`）及高达 `400%` 文本缩放与 `320px` 移动端。
-- **如实呈现实时流式进度。** 实时观测各宿主的输出与工具执行进展，房间席位占用与流式进度实时同步，断连或撤销授权后即刻停流；宿主无进展时不伪造状态。
-- **受控本地记忆与一键清除。** 毫秒级本机全文检索与可选 Apple Silicon MLX 语义精排，所有记忆均标明来源；一键遗忘后清除 SQLite/FTS5/WAL 明文记录并仅保留 HMAC 墓碑阻止重新召回。
-- **由你显式拍板的自我演进。** 个人检查清单与团队交接策略必须先通过留出回放与断网沙箱校验，在界面里由你显式点击 **采用** 才会生效，并支持随时 **撤回**。
+- **隔离 Git Worktree + 跨宿主崩溃热接管。** 每步任务都在独立分支与工作目录中运行，配脏树守卫与 OS 内核目录锁；宿主中途卡死时可将现役脏 Worktree 热改绑给其他宿主续跑，未提交改动零丢失。
+- **无法钻空子的对抗式独立盲审。** 支持执行前封存盲审初稿、强制通读绑定原件（`422 incomplete_original`）、签收精确 SHA-256 哈希（`409 stale_input`），并跨修订三维拦截历任作者换壳自审。
+- **交付优先、零框架原生 TS 工作台。** 交付结论、实时高亮 Diff、14 格式侧边阅读器（Shiki、Mermaid、KaTeX、表格预览）、只读旁问及 Codex 与 Antigravity（Gemini）实时额度查询同屏直达，支持 `400%` 缩放与 `320px` 窄屏。
+- **如实流式进度与认知权威溯源。** 实时进度与席位占用单源同步、断连即停流；`keelbay_trace_resolve` 严格区分口头自述与已验收事实，逐字锚定用户原话的 `HandoffBrief` 在记忆撤回时自动标脏。
+- **受控本地记忆与极性感知遗忘。** 毫秒级本地 SQLite FTS5 与可选 Apple Silicon MLX 精排（正式交付正确率 `5/10 → 9/10`、工具调用 `-53.1%`）；一键遗忘清除 SQLite 活跃明文与 FTS5 索引，并写入极性及数值阈值感知 HMAC 墓碑防复活。
+- **由你显式拍板的双层自我演进。** 个人检查清单与团队路由规则须先过留出回放与 OS 沙箱校验——支持对候选实践清单隔离 **仅试用一次（Try once）**、显式点击 **采用** 或随时精准撤销单条规则（**Take back / 撤回**）。
 
 <details>
 <summary>技术细节：底层协议、安全门禁与统计机制</summary>
 
-- **工作树隔离**：托管生命周期（`ensure-managed` / `cleanup-managed`）、仓级 `gitRefLock`、`O_NOFOLLOW` 符号链接防护与 UTF-8 安全分段 Diff。
-- **审阅与权限**：默认拒绝（fail-closed）的 `409 stale_input` / `409 stale_cursor` 并发校验、按回合授权 MCP、`<= 220` 行自动脱敏 `audit-markdown` 导出，以及基于 HMAC 的防复活机制（清除 SQLite/FTS5/WAL 明文）。
-- **实时流与存储**：双车道 SSE（持久状态增量 + 实时流式进度，`3 s` 心跳与 `7.5 s` 看门狗）、`retrieval-index/v6` 与 SQLite WAL Schema 单调递增防降级保护。
-- **RSI 验证**：确定性 4 桶回放、精确 Acklam OBF 顺序检验、2×2 规则消融与 macOS Seatbelt / Linux `bwrap` 断网沙箱隔离。详见 [运行架构](docs/zh-CN/ARCHITECTURE.md) 与 [安全与权限模型](docs/zh-CN/SECURITY-MODEL.md)。
+- **零依赖内核与工作树**：`@keelbay/core` **零运行时 npm 依赖**（直用 Node 22.13+ 内置 `node:sqlite`，零原生 SQLite 编译依赖），托管 Worktree（`ensure-managed` / `cleanup-managed`）、OS 内核 `flock`/OFD `fd 3` 租约、跨宿主崩溃热改绑、仓级 `gitRefLock`、`O_NOFOLLOW` 符号链接防护、零执行 `node --check` 语法与 base85 二进制补丁校验，以及面向 Agent 的精确 `BigInt` 表格聚合查询。
+- **审阅、策略与权限**：执行前盲审初稿封存、跨修订三维防自审（`sessionId` / 原生 CLI 身份 / 版本化 `AgentIdentity`）、多候选分歧裁决、可执行 YAML `collaboration.md` 防失控预算（`max_wakeups_per_trace`）、`409 stale_input` / `409 stale_cursor` / `409 room_audience_changed` 围栏、按回合授权 MCP（列表/搜索硬限 `16 KiB` 载荷）与 `<= 220` 行脱敏 `audit-markdown` 导出。
+- **记忆与实时流**：按调用者独立计算 BM25 统计（零跨房 IDF 侧信道泄露）、项目记忆晋升全局防泄露（`project_local_identifier_detected`）、清除 SQLite 活跃明文与 FTS5 索引 + 带密钥极性/数值阈值感知 HMAC 墓碑、双车道 SSE（剥离思考原文、`3 s` 心跳、`7.5 s` 看门狗）、`retrieval-index/v6` 与 SQLite WAL Schema 单调递增守卫。
+- **RSI 验证**：确定性 4 桶回放、精确 Acklam OBF 顺序检验、2×2 规则消融、候选实践清单隔离 `Try once` 试跑、单规则回退与 macOS Seatbelt / Linux `bwrap` 断网拒默认 `NegativeGuard` 沙箱。详见 [运行架构](docs/zh-CN/ARCHITECTURE.md) 与 [安全与权限模型](docs/zh-CN/SECURITY-MODEL.md)。
 
 </details>
 
 ## 方案对比
 
-| 能力维度 | Keelbay | Worktree 编排界面（T3 Code / Orca / Multica） | 独立多终端 CLI 标签 | 云端多 Agent 平台 | IDE 多标签对话 |
-| --- | :---: | :---: | :---: | :---: | :---: |
-| **本地直连自有 Codex / Claude / Antigravity 账号** | 支持 | 支持（随宿主而异） | 支持 | 云端中转 / API Key | 单一厂商 |
-| **托管 Git Worktree 隔离 + 实时 Diff + 脏树保护** | 内置 | 内置（核心强项） | 手工操作 | 远程容器 | 共享工作目录 |
-| **绑定精确 SHA-256 哈希的独立盲审** | 默认拒绝（fail-closed，`409 stale_input`） | 人工看 Diff / 看板 | 无 | 基于提示词 / 工作流 | 无 |
-| **本地 SQLite 记忆与一键清除防复活** | 内置 + 防复活机制 | 会话 / 看板状态 | 仅限单会话 | 厂商云端存储 | 工作区聊天历史 |
-| **带统计门禁与沙箱验证的自我演进** | 四桶回放 + OS 沙箱 | 不在定位范围 | 无 | 手动 / 未验证提示词 | 静态规则文件 |
-| **运行时栈与内存占用** | 纯原生 TS 守护进程 · `160.8 MiB` RSS（10 万消息，直接复用现有浏览器） | Electron / Next.js / 多运行时栈 | 仅终端 | 云端托管 | 完整 IDE |
+| 能力维度 | Keelbay | Worktree 编排界面（T3 Code / Orca / Multica） | 独立多终端 CLI 标签 | 云端多 Agent 平台 |
+| --- | :---: | :---: | :---: | :---: |
+| **本地直连自有 Codex / Claude / Antigravity 账号** | **支持（macOS + Linux）** | 支持（随宿主而异） | 支持 | 云端中转 / API Key |
+| **托管 Git Worktree + `flock` `fd 3` 租约 + 崩溃热接管** | **内置** | 内置工作树（无跨宿主崩溃热改绑） | 手工操作 | 远程容器 |
+| **绑定精确 SHA-256 哈希的独立盲审 + 跨修订防自审** | **默认拒绝（`409 stale_input`）** | 人工看 Diff / 看板 | 无 | 基于提示词 / 工作流 |
+| **本地 SQLite/MLX 记忆 + 清除活跃明文/FTS5 + 极性 HMAC** | **内置（`5/10 → 9/10`）** | 会话 / 看板状态（或静态 `SKILL.md`） | 仅限单会话 | 厂商云端存储 |
+| **统计门禁双层 RSI + OS 沙箱 `NegativeGuard`** | **四桶回放 + OBF + Seatbelt/`bwrap`** | 不在定位范围 | 无 | 手动 / 未验证提示词 |
+| **运行时栈与内存占用** | **零框架 TS · 0 依赖内核（`node:sqlite`）· 10 万消息守护进程 `160.8 MiB` RSS** | React / Next.js / Electron / Tauri 栈 | 仅终端 | 云端托管 |
 
-> **与 T3 Code、Orca、Multica 的分工差异：** 侧重点各不相同：T3 Code 专注线程级 Worktree / Diff 界面，Orca 侧重桌面与远程 SSH / 移动端 Agent 调度，Multica 面向多人共享看板与任务协作。**Keelbay 聚焦于代码写完之后的交付与验证闭环**：跨宿主精确字节 SHA-256 独立盲审、一键清除明文并防复活的受控本地记忆（`N=10` 配对评测中正式交付正确率 `5/10 → 9/10`、工具调用 `-53.1%`），以及带操作系统沙箱门禁的双层 RSI，全部装进零框架原生 TypeScript 守护进程（10 万消息守护进程常驻 `160.8 MiB`、`190 ms` 强杀恢复）。
+> **与 T3 Code、Orca、Multica 的分工差异：** T3 Code 专注线程级 Worktree / Diff 界面，Orca 侧重桌面与远程 SSH / 移动端调度，Multica 面向多人共享看板。**Keelbay 聚焦于两个不同 CLI 写完代码之后的硬验证闭环**：跨厂商精确字节 SHA-256 独立盲审与跨修订防自审、脏 Worktree 跨宿主崩溃热接管、受控本地 SQLite/MLX 记忆（`N=10` 配对评测正式交付正确率 `5/10 → 9/10`、工具调用 `-53.1%`）与极性感知遗忘，以及 OS 沙箱门禁双层 RSI——全部装进零框架、零原生 SQLite 编译依赖的原生 TypeScript 守护进程（10 万消息守护进程常驻 `160.8 MiB`、`190 ms` 强杀恢复）。
 
 ## 界面预览
 
@@ -120,7 +120,7 @@ npm run up
     <td width="50%"><img src="docs/assets/flow.png" alt="深色主题协作流程图、完整无截断节点名与投递追踪"></td>
   </tr>
   <tr>
-    <td align="center"><b>受控记忆与已验证演进提案（采用 / 撤回）</b></td>
+    <td align="center"><b>已验证的 RSI 演进提案（仅试用一次 / 采用 / 撤回）</b></td>
     <td align="center"><b>协作关系图、时间线与投递追踪（深色 · 英文界面预览）</b></td>
   </tr>
 </table>
@@ -157,11 +157,11 @@ npm run up
 
 | 场景 | 工具 |
 | --- | --- |
-| 房间与消息 | `keelbay_room`、`keelbay_inbox`、`keelbay_send` |
-| 工作、盲审与交接 | `keelbay_work_list`、`keelbay_work_get`、`keelbay_work_start`、`keelbay_plan_set`、`keelbay_work_open`、`keelbay_work_submit`、`keelbay_work_accept`、`keelbay_handoff_brief`、`keelbay_aside_ask`、`keelbay_audit_projection`、`keelbay_worktree_diff` |
-| 检索与原件追溯 | `keelbay_unified_search`、`keelbay_search`、`keelbay_read`、`keelbay_work_episodes`、`keelbay_trace_resolve` |
+| 房间、配对与状态 | `keelbay_room`、`keelbay_inbox`、`keelbay_send`、`keelbay_status`、`keelbay_pair` |
+| 工作、盲审与交接 | `keelbay_work_list`、`keelbay_work_get`、`keelbay_work_start`、`keelbay_plan_set`、`keelbay_work_open`、`keelbay_work_submit`、`keelbay_work_revise`、`keelbay_work_ask`、`keelbay_work_accept`、`keelbay_handoff_brief`、`keelbay_aside_ask`、`keelbay_audit_projection`、`keelbay_blind_seal`（本人）、`keelbay_blind_adjudicate`（本人）、`keelbay_worktree_diff`（本人） |
+| 检索与权威溯源 | `keelbay_unified_search`、`keelbay_search`、`keelbay_read`、`keelbay_work_episodes`、`keelbay_trace_resolve` |
 | 文件与跨会话交接 | `keelbay_artifact_get`、`keelbay_artifact_put`、`keelbay_handoffs`、`keelbay_handoff_update` |
-| 记忆、RSI 与守卫 | `keelbay_memory_search`、`keelbay_memory_propose`、`keelbay_individual_assets`、`keelbay_individual_review`、`keelbay_learning_guard_register` |
+| 记忆、团队与 RSI | `keelbay_memory_search`、`keelbay_team_policies`、`keelbay_team_start`、`keelbay_individual_assets`、`keelbay_individual_review`、`keelbay_memory_propose`（本人）、`keelbay_learning_guard_register`（本人） |
 | 成果与共享 | `keelbay_work_results`（本人）、`keelbay_work_releases`（获准统筹者） |
 
 </details>
@@ -170,7 +170,7 @@ npm run up
 
 欢迎社区参与设计讨论、提交 RFC 或 Pull Request：
 
-- [x] **v1.1.1** — 隔离 Git Worktree、精确 SHA-256 独立盲审、零框架原生 TS 界面（10 万消息守护进程常驻 `160.8 MiB`）、受控本地记忆与一键清除、双层 RSI 以及 macOS Seatbelt / Linux `bwrap` 沙箱
+- [x] **v1.1.1** — 隔离 Git Worktree、精确 SHA-256 独立盲审、零框架原生 TS 界面（10 万消息守护进程常驻 `160.8 MiB`）、受控本地记忆与一键清除活跃明文/FTS5、双层 RSI 以及 macOS Seatbelt / Linux `bwrap` 沙箱
 - [ ] **更多编程 Agent 宿主适配器** — 在 Codex、Claude Code、Antigravity 之外，扩展原生支持 OpenCode、Aider、Gemini CLI 与 Cursor CLI *（欢迎 PR）*
 - [ ] **一键全局安装分发（`npx keelbay`）** — 发布 npm 官方包与 Homebrew Tap，实现零克隆安装
 - [ ] **可共享团队规则包与安全护栏集** — 支持团队将经过回放门禁验证的审查清单与协作规范导出、版本化与复用 *（欢迎参与 RFC 与 PR）*
@@ -183,7 +183,7 @@ npm run up
 - [快速上手指南](docs/zh-CN/GETTING-STARTED.md) —— 30 秒交互体验、接入本机宿主、离线打包与可选 MLX 语义精排
 - [运行架构](docs/zh-CN/ARCHITECTURE.md) —— 本地守护进程、SQLite 存储、Git Worktree、双车道 SSE 与零框架前端
 - [实测基准与验证说明](docs/zh-CN/BENCHMARKS.md) —— 运行时内存/延迟、双层 RSI、记忆治理与自动化测试体系说明
-- [安全与权限模型](docs/zh-CN/SECURITY-MODEL.md) —— 默认拒绝（fail-closed）访问控制、盲审不变量、SQLite/FTS5/WAL 明文清除与 OS 沙箱
+- [安全与权限模型](docs/zh-CN/SECURITY-MODEL.md) —— 默认拒绝（fail-closed）访问控制、盲审不变量、SQLite 活跃明文清除 + FTS5 清理 + HMAC 撤权与 OS 沙箱
 - [更新日志](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [安全策略](SECURITY.md)
 
 ## 本地开发
@@ -196,8 +196,8 @@ npm run typecheck && node scripts/check-imports.mjs && npm test && npm test -w @
 
 ## 同系列本地优先开源项目
 
-- [**RAQS**](https://github.com/FREGOLA-REX/RAQS) —— 本地多智能体量化研究工作室：双时态 PIT 逐日因果回放、Qlib ↔ Backtrader Cerebro 复算一致性（`2.3e-8`）与 9 层 OS 沙箱（Apache-2.0）。
+- [**RAQS**](https://github.com/FREGOLA-REX/RAQS) —— 本地多智能体量化研究工作室：双时态 PIT 逐日因果回放、Qlib ↔ Backtrader Cerebro 复算一致性（`2.3e-8`）与 9 层 OS 沙箱（AGPL-3.0）。
 
-## 许可证
+## 许可证与商业授权
 
-[MIT](LICENSE)
+Keelbay 采用 **[GNU Affero General Public License v3.0 (AGPL-3.0)](LICENSE)** 开源协议，并同步提供 **商业双授权**（用于闭源集成或非开源托管服务，详见 [NOTICE](NOTICE)）。**Keelbay** 名称与图标商标归 `FREGOLA-REX` 所有。

@@ -7,8 +7,8 @@ Keelbay runs exclusively on `127.0.0.1` with zero cloud proxy, zero third-party 
 - **One-time browser pairing & instant revocation**: Browser sessions authenticate via single-use pairing codes and revocable session cookies; disconnecting immediately clears active streams, caches, and DOM state.
 - **Per-turn scoped MCP authorization**: Every `keelbay_*` MCP tool call is re-validated against the active session, binding epoch, room audience, and work revision.
 - **Exact-version blind review**: Reviewers attest exact `(ref, contentHash)` originals (`409 stale_input` on drift) and cannot approve their own outputs.
-- **Zero-plaintext memory revocation**: Forgotten memories are scrubbed from disk and blocked from silent revival via HMAC checks.
-- **OS-sandboxed background execution**: Optional isolated background checks run under macOS Seatbelt deny-default profiles with loopback and credential-path restrictions.
+- **Live SQLite redaction & FTS5 purge with HMAC revival guard**: Forgotten memories have their active SQLite content redacted, FTS5 search entries purged, and silent revival blocked via keyed polarity-aware HMAC tombstones (uncheckpointed SQLite WAL/freelist pages, APFS snapshots, and SSD wear leveling sit outside userspace redaction).
+- **OS-sandboxed background execution**: `NegativeGuard` checks run under deny-default OS sandboxes on both **macOS Seatbelt** (`sandbox-exec`) and **Linux `bwrap`** (blocking credential paths and loopback exfiltration; isolated background model CLI runs remain macOS Seatbelt-only).
 
 See [docs/SECURITY-MODEL.md](docs/SECURITY-MODEL.md) for the full threat model and boundary specification.
 

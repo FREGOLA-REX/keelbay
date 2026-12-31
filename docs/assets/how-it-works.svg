@@ -100,7 +100,7 @@
   <rect x="650" y="240" width="8" height="20" rx="4" fill="#e6a95c"/>
   <text x="668" y="255" class="f-sans" font-size="14" font-weight="700" fill="#fffaf4">3. Memory &amp; Gated RSI</text>
   <text x="650" y="278" class="f-sans" font-size="12" fill="#cfd6d9">• SQLite FTS5 + optional local MLX</text>
-  <text x="650" y="297" class="f-sans" font-size="12" fill="#cfd6d9">• One-click forget (zero plaintext left)</text>
+  <text x="650" y="297" class="f-sans" font-size="12" fill="#cfd6d9">• Forget: SQLite redaction + FTS5 purge</text>
   <text x="650" y="316" class="f-sans" font-size="12" fill="#cfd6d9">• Replay-gated Adopt / Withdraw rules</text>
 
   <!-- Connector Arrows: Daemon -> Browser Workbench -->
@@ -113,7 +113,7 @@
     <rect x="32" y="400" width="896" height="68" rx="14" fill="#ffffff" stroke="#e4dacb" stroke-width="1.2"/>
   </g>
   <text x="54" y="427" class="f-sans" font-size="14" font-weight="700" fill="#22282b">Zero-Framework Native TypeScript Workbench</text>
-  <text x="54" y="449" class="f-sans" font-size="12" fill="#687075">No nested modals · 400% zoom · ~161 MiB at 100k msgs</text>
+  <text x="54" y="449" class="f-sans" font-size="12" fill="#687075">No nested modals · 400% zoom · 160.8 MiB daemon RSS</text>
 
   <!-- Workbench Surface Pills -->
   <g class="f-sans" font-size="11.5" font-weight="600">

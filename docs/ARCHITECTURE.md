@@ -8,7 +8,7 @@ Keelbay is a local-first, zero-cloud-proxy multi-agent workspace built as a stri
 
 | Package | Responsibility |
 | --- | --- |
-| `packages/core` | Message bus (`MemoryBus`), atomic SQLite WAL snapshot & cold/hot delivery store, monotonic schema guard (`CURRENT_SCHEMA_VERSION = 1`), patch/worktree DTOs, and single-source `KEELBAY_VERSION` |
+| `packages/core` | **Zero-runtime-dependency** message bus (`MemoryBus`), Node 22.13+ built-in `node:sqlite` WAL snapshot & cold/hot delivery store, monotonic schema guard (`CURRENT_SCHEMA_VERSION = 1`), exact `BigInt` fixed-point table aggregation, patch/worktree DTOs, and single-source `KEELBAY_VERSION` |
 | `packages/adapters` | Host bridges for Codex CLI, Claude Code CLI, Antigravity ACP, file-inbox transport, per-directory workdir leases, and macOS Seatbelt isolated execution |
 | `packages/daemon` | Loopback HTTP & dual-lane SSE server (`127.0.0.1`), owner pairing, access grants & `ProjectTrustPolicy`, Work DAG orchestration, managed Git Worktree registry, `TraceGraphService`, `AsideService`, `AuditProjectionService`, governed Memory, and dual-layer RSI |
 | `packages/mcp` | Stdio MCP server (`keelbay-mcp`) enforcing per-session, per-binding-epoch, and per-turn scoped tool authorization |
@@ -23,8 +23,8 @@ Keelbay is a local-first, zero-cloud-proxy multi-agent workspace built as a stri
 ## Managed Git Worktrees & Parallel Execution
 
 - Each step in a multi-step Work DAG can bind its own managed Git worktree (`POST /api/worktrees/ensure-managed`) under a dedicated isolation root.
-- A per-repository `gitRefLock` serializes ref creation/cleanup while allowing concurrent edits across distinct worktrees via per-workdir leases.
-- `WorktreeRegistry` enforces symlink-safe path checks (`O_NOFOLLOW`), rejects `NUL` or out-of-bounds paths, protects dirty or unaccepted worktrees during cleanup, and supports UTF-8-safe paginated diffs (`<= 14 KiB` per page for agents, chunked Shiki rendering for the browser).
+- A per-repository `gitRefLock` serializes ref creation/cleanup while allowing concurrent edits across distinct worktrees via OS-kernel `flock`/OFD `fd 3` workdir leases, with live cross-host crash takeover (`POST /api/worktrees/:id/rebind`) preserving uncommitted edits.
+- `WorktreeRegistry` enforces symlink-safe path checks (`O_NOFOLLOW`), rejects `NUL` or out-of-bounds paths, protects dirty or unaccepted worktrees during cleanup, and supports UTF-8-safe paginated diffs (`<= 14 KiB` per page for owner/API inspection, chunked Shiki rendering for the browser).
 
 ## Dual-Lane SSE & Incremental Snapshots
 

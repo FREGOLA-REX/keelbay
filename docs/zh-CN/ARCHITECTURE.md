@@ -8,7 +8,7 @@ Keelbay 是一个本地优先、零云端代理的多 Agent 协作工作空间�
 
 | 子包 | 核心职责 |
 | --- | --- |
-| `packages/core` | 消息总线（`MemoryBus`）、原子 SQLite WAL 快照与冷热投递分层存储、单调 Schema 降级守卫（`CURRENT_SCHEMA_VERSION = 1`）、补丁/工作树 DTO 及单一版本常量 `KEELBAY_VERSION` |
+| `packages/core` | **零运行时依赖**消息总线（`MemoryBus`）、Node 22.13+ 内置 `node:sqlite` WAL 快照与冷热投递分层存储、单调 Schema 降级守卫（`CURRENT_SCHEMA_VERSION = 1`）、精确 `BigInt` 定点表格聚合、补丁/工作树 DTO 及单一版本常量 `KEELBAY_VERSION` |
 | `packages/adapters` | Codex CLI、Claude Code CLI、Antigravity ACP 宿主桥接、文件收件箱传输、目录互斥租约与 macOS Seatbelt 隔离执行 |
 | `packages/daemon` | 回环 HTTP 与双车道 SSE 服务（`127.0.0.1`）、浏览器一次性配对、权限授权与 `ProjectTrustPolicy`、Work DAG 编排、托管 Git Worktree 注册表、`TraceGraphService`、`AsideService`、`AuditProjectionService`、受控记忆与双层 RSI |
 | `packages/mcp` | Stdio MCP 服务（`keelbay-mcp`），按会话、绑定代际与回合实时复核工具调用权限 |
@@ -23,8 +23,8 @@ Keelbay 是一个本地优先、零云端代理的多 Agent 协作工作空间�
 ## 托管 Git Worktree 并行隔离
 
 - 多步工作 DAG 的每一步均可绑定独立托管 Worktree（`POST /api/worktrees/ensure-managed`）。
-- 仓级 `gitRefLock` 串行化分支引用变更，同时允许不同工作树借助目录租约真并行编辑。
-- `WorktreeRegistry` 强制执行符号链接防逃逸（`O_NOFOLLOW`）、`NUL` 与越界拦截、脏树/未验收清理保护及 UTF-8 安全分段 Diff（Agent 分页 `<= 14 KiB`，浏览器分块 Shiki 高亮）。
+- 仓级 `gitRefLock` 串行化分支引用变更，同时借助 OS 内核 `flock`/OFD `fd 3` 目录租约实现不同工作树真并行编辑，并支持跨宿主崩溃热改绑（`POST /api/worktrees/:id/rebind`）完整保留未提交改动。
+- `WorktreeRegistry` 强制执行符号链接防逃逸（`O_NOFOLLOW`）、`NUL` 与越界拦截、脏树/未验收清理保护及 UTF-8 安全分段 Diff（按需分段 Diff `<= 14 KiB` 供所有者/API 查阅，浏览器分块 Shiki 高亮）。
 
 ## 双车道 SSE 与增量快照
 

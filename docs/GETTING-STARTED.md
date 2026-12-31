@@ -66,6 +66,7 @@ keelbay up
 | `KEELBAY_PORT` | Override the loopback HTTP port (default `8787`) |
 | `KEELBAY_DISABLE_INTELLIGENCE=1` | Run pure multi-agent collaboration with zero background memory or RSI jobs |
 | `KEELBAY_SEMANTIC_CACHE` | Optional Apple Silicon MLX local model cache path (default `~/.cache/keelbay/semantic`); SQLite FTS5 works out of the box without it |
+| `KEELBAY_SEMANTIC_PYTHON` | Optional Python binary path for Apple Silicon local MLX semantic reranking |
 | `KEELBAY_ISOLATED_CODEX_HOME` | Optional isolated Codex home directory for macOS Seatbelt sandboxed background checks |
 
 ## Upgrade & Backup

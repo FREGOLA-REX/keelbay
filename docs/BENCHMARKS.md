@@ -36,7 +36,7 @@ Evaluated across 14 live-model scenarios (60 primary runs), including the 10-tas
 
 - **Formal delivery accuracy (`N=10` paired cohort, Memory Harness M1)**: improved from **5/10** (memory off; `9/10` answer-only) to **9/10** (`auto-hybrid` governed memory; `10/10` answer-only).
 - **Context efficiency (`auto-hybrid` vs `off`, same `N=10` paired cohort)**: tool calls **-53.1%**, original bytes read **-71.8%**, input tokens **-27.6%**.
-- **Revocation boundary**: **2/2** live revocation scenarios cleared downstream access immediately, purging SQLite/FTS5/WAL rows and leaving only an HMAC tombstone to block revival (filesystem layers such as APFS snapshots or SSD wear leveling remain outside userspace SQLite control).
+- **Revocation boundary**: **2/2** live revocation scenarios cleared downstream access immediately, redacting active SQLite rows, purging the FTS5 search index, and leaving only a keyed polarity-aware HMAC tombstone to block revival (uncheckpointed SQLite WAL/freelist pages and filesystem layers such as APFS snapshots or SSD wear leveling remain outside userspace redaction).
 
 ## Local MLX Semantic Retrieval
 
@@ -65,5 +65,5 @@ npm run build -w @keelbay/web
   - `@keelbay/daemon`: `122` files / `1,225` tests
   - `@keelbay/web`: `1` file / `6` tests (`apps/web/tests/delivery-conclusion.test.mjs`)
   - End-to-end deterministic path scripts: `scripts/refund-path.mjs` and `scripts/snapshot-path.mjs`
-- **Zero-Modal Chromium E2E (`npm run test:web`)**: **34** active browser suites (**68** invocations across EN/ZH, Light/Dark, keyboard navigation, CJK IME, `320–1440px` viewports, `200%`/`400%` text zoom, disconnect revocation, and crash recovery).
+- **No-Nested-Modal Chromium E2E (`npm run test:web`)**: **34** active browser suites (**68** invocations across EN/ZH, Light/Dark, keyboard navigation, CJK IME, `320–1440px` viewports, `200%`/`400%` text zoom, disconnect revocation, and crash recovery).
 - **OS Sandbox & Packaging**: **6/6** OS kernel probes verified live on both **macOS Seatbelt** (`sandbox-exec`) and **Linux `bwrap`** (Ubuntu GitHub Actions CI: network denial, read-only mounts, `RLIMIT_CPU` `SIGXCPU`, zero orphans) plus clean empty-cache offline tarball acceptance (`npm run test:package`).

@@ -38,7 +38,7 @@
     <rect x="32" y="54" width="438" height="226" rx="16" fill="url(#bDark)" stroke="#384348" stroke-width="1.2"/>
   </g>
   <text x="54" y="82" class="f-sans" font-size="15" font-weight="700" fill="#fffaf4">Dual-Layer RSI Decomposition</text>
-  <text x="54" y="100" class="f-sans" font-size="11.5" fill="#9fa9ae">32 primary tasks + 7 structural controls · same model &amp; sandbox</text>
+  <text x="54" y="100" class="f-sans" font-size="11.5" fill="#9fa9ae">Internal benchmark · 32 primary + 7 controls · same model &amp; sandbox</text>
 
   <!-- Bar 1: Strong Single -->
   <text x="54" y="128" class="f-sans" font-size="12" fill="#cfd6d9">Strong Single Model</text>
@@ -77,7 +77,8 @@
   <rect x="512" y="114" width="394" height="58" rx="12" fill="#fbf7f1" stroke="#e8dfd2"/>
   <text x="528" y="137" class="f-sans" font-size="11.5" font-weight="600" fill="#687075">Formal Delivery Accuracy (N=10 Paired Eval)</text>
   <text x="528" y="159" class="f-sans" font-size="12" fill="#465055">Without memory <tspan class="f-mono" font-weight="700" fill="#70787d">50% (5/10)</tspan>  →  With Keelbay</text>
-  <text x="890" y="156" text-anchor="end" class="f-mono" font-size="24" font-weight="800" fill="#2c6b4d">90%</text>
+  <text x="890" y="148" text-anchor="end" class="f-mono" font-size="22" font-weight="800" fill="#2c6b4d">90%</text>
+  <text x="890" y="164" text-anchor="end" class="f-mono" font-size="10.5" font-weight="700" fill="#3a6350">(9/10)</text>
 
   <!-- 3 Efficiency Metric Boxes -->
   <rect x="512" y="182" width="124" height="50" rx="10" fill="#fdf2eb" stroke="#efd0be"/>
@@ -95,13 +96,13 @@
   <!-- Security Footer Strip -->
   <rect x="512" y="242" width="394" height="24" rx="8" fill="#e8efe9" stroke="#bfd6c5"/>
   <circle cx="527" cy="254" r="4" fill="#3b7d5e"/>
-  <text x="539" y="258" class="f-sans" font-size="11.5" font-weight="600" fill="#24533d">2/2 one-click forget: SQLite/FTS5/WAL purged + revival blocked</text>
+  <text x="539" y="258" class="f-sans" font-size="11.2" font-weight="600" fill="#24533d">2/2 forget: live SQLite redacted + FTS5 purged + HMAC guard</text>
 
   <!-- CARD 3 (Bottom-Left, Light): Local Hybrid Retrieval -->
   <g filter="url(#bShadow)">
     <rect x="32" y="298" width="438" height="214" rx="16" fill="#ffffff" stroke="#e4dacb" stroke-width="1.2"/>
   </g>
-  <text x="54" y="326" class="f-sans" font-size="15" font-weight="700" fill="#22282b">Local Hybrid Retrieval (FTS5 + MLX)</text>
+  <text x="54" y="326" class="f-sans" font-size="15" font-weight="700" fill="#22282b">Local Hybrid Retrieval (FTS5 + optional MLX)</text>
   <text x="54" y="344" class="f-sans" font-size="11.5" fill="#687075">44 queries on Apple Silicon · zero cloud embeddings or rerankers</text>
 
   <!-- Meter 1 -->
@@ -127,7 +128,7 @@
     <rect x="490" y="298" width="438" height="214" rx="16" fill="#ffffff" stroke="#e4dacb" stroke-width="1.2"/>
   </g>
   <text x="512" y="326" class="f-sans" font-size="15" font-weight="700" fill="#22282b">Local-First Speed &amp; Memory Moat</text>
-  <text x="512" y="344" class="f-sans" font-size="11.5" fill="#687075">100k messages + 500 works · pure native TypeScript (0 frameworks)</text>
+  <text x="512" y="344" class="f-sans" font-size="11.2" fill="#687075">100k-msg store (102.4k+500 works: 156–169 MiB) · 0-framework TS</text>
 
   <!-- RSS Comparison Bars (Self-Measured Cold/Hot Optimization) -->
   <text x="512" y="370" class="f-sans" font-size="11.5" fill="#687075">Initial unoptimized baseline</text>

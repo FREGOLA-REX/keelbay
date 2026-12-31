@@ -100,7 +100,7 @@
   <rect x="650" y="240" width="8" height="20" rx="4" fill="#e6a95c"/>
   <text x="668" y="255" class="f-sans" font-size="14" font-weight="700" fill="#fffaf4">3. 受控记忆与双层演进</text>
   <text x="650" y="278" class="f-sans" font-size="12" fill="#cfd6d9">• SQLite FTS5 + 可选本地 MLX 精排</text>
-  <text x="650" y="297" class="f-sans" font-size="12" fill="#cfd6d9">• 一键遗忘，磁盘零明文防静默复活</text>
+  <text x="650" y="297" class="f-sans" font-size="12" fill="#cfd6d9">• 一键遗忘：清活跃明文与 FTS5 索引</text>
   <text x="650" y="316" class="f-sans" font-size="12" fill="#cfd6d9">• 回放与沙盒验证后显式采用 / 撤回</text>
 
   <!-- Connector Arrows: Daemon -> Workbench -->
@@ -113,7 +113,7 @@
     <rect x="32" y="400" width="896" height="68" rx="14" fill="#ffffff" stroke="#e4dacb" stroke-width="1.2"/>
   </g>
   <text x="54" y="427" class="f-sans" font-size="14" font-weight="700" fill="#22282b">零框架原生 TypeScript 工作台</text>
-  <text x="54" y="449" class="f-sans" font-size="12" fill="#687075">零套娃弹窗 · 400% 缩放与快捷键 · 10 万消息约 161 MiB</text>
+  <text x="54" y="449" class="f-sans" font-size="12" fill="#687075">零套娃弹窗 · 400% 缩放与快捷键 · 守护进程 160.8 MiB</text>
 
   <!-- Workbench Surface Pills -->
   <g class="f-sans" font-size="11.5" font-weight="600">

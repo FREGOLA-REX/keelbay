@@ -1,0 +1,21 @@
+Keelbay
+Copyright (c) 2026 FREGOLA-REX
+
+This software is dual-licensed:
+1. Open Source License: GNU Affero General Public License v3.0 (AGPL-3.0-only).
+   See LICENSE for full terms. Any conveyed version, modified version, or
+   network/hosted service incorporating or modifying Keelbay must make its
+   complete Corresponding Source available under AGPL-3.0-only to all users
+   interacting with it (including remotely over a network, per AGPL-3.0 §13).
+2. Commercial License: Organizations wishing to use, modify, embed, or offer
+   Keelbay in proprietary software or closed-source hosted services without
+   AGPL-3.0-only copyleft obligations may obtain a commercial license by
+   contacting the maintainer via GitHub Discussions at
+   https://github.com/FREGOLA-REX/keelbay/discussions (or a dedicated licensing
+   contact listed on the maintainer's GitHub profile: https://github.com/FREGOLA-REX).
+
+Trademark Notice:
+"Keelbay" and the Keelbay geometric logo mark are trademarks of FREGOLA-REX.
+The open-source license grants rights to the source code only and does NOT
+grant permission to use the Keelbay name, brand, or logo to endorse, market,
+or rebrand derivative works or competing services.

@@ -66,6 +66,7 @@ keelbay up
 | `KEELBAY_PORT` | 指定本地监听端口（默认 `8787`） |
 | `KEELBAY_DISABLE_INTELLIGENCE=1` | 纯多 Agent 协作模式，零后台记忆或演进任务 |
 | `KEELBAY_SEMANTIC_CACHE` | 可选 Apple Silicon 本地 MLX 向量模型缓存目录（默认 `~/.cache/keelbay/semantic`）；无缓存时默认使用 SQLite FTS5 |
+| `KEELBAY_SEMANTIC_PYTHON` | 可选 Apple Silicon 本地 MLX 语义精排所用 Python 解释器路径 |
 | `KEELBAY_ISOLATED_CODEX_HOME` | 可选 macOS Seatbelt 隔离后台验证用 Codex 目录 |
 
 ## 升级与备份

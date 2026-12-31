@@ -36,7 +36,7 @@ Keelbay 严格区分离线确定性工程检查、本机空载运行时基准与
 
 - **正式交付正确率（`N=10` 配对记忆评测集 M1）**：由关闭记忆的 **5/10**（仅答对 `9/10`）提升至 `auto-hybrid` 受控记忆的 **9/10**（仅答对 `10/10`）。
 - **上下文效率（`auto-hybrid` 对比 `off`，同组 `N=10` 配对集）**：工具调用 **-53.1%**，读取原件字节 **-71.8%**，输入 Token **-27.6%**。
-- **清除与防复活边界**：**2/2** 真实撤销场景即时阻断下游可见性，清除 SQLite/FTS5/WAL 明文记录并仅保留 HMAC 墓碑防止复活（SSD 磨损均衡与 APFS 快照等底层机制超出用户态 SQLite 控制范围）。
+- **清除与防复活边界**：**2/2** 真实撤销场景即时阻断下游可见性，覆写清除 SQLite 活跃明文、删除 FTS5 检索索引并仅保留带密钥的极性感知 HMAC 墓碑防止复活（未 checkpoint 的 SQLite WAL/freelist 页、SSD 磨损均衡与 APFS 快照等底层机制超出用户态擦除范围）。
 
 ## 本地 MLX 语义精排
 
@@ -65,5 +65,5 @@ npm run build -w @keelbay/web
   - `@keelbay/daemon`：`122` 文件 / `1,225` 用例
   - `@keelbay/web`：`1` 文件 / `6` 用例（`apps/web/tests/delivery-conclusion.test.mjs`）
   - 确定性端到端路径脚本：`scripts/refund-path.mjs` 与 `scripts/snapshot-path.mjs`
-- **零弹窗 Chromium 端到端套件（`npm run test:web`）**：**34** 套现役浏览器套件（**68** 项调用，覆盖中英文、深浅色、纯键盘导航、中文 IME、`320–1440px` 视口、`200%`/`400%` 文本缩放、撤权收敛与崩溃恢复）。
+- **无嵌套弹窗 Chromium 端到端套件（`npm run test:web`）**：**34** 套现役浏览器套件（**68** 项调用，覆盖中英文、深浅色、纯键盘导航、中文 IME、`320–1440px` 视口、`200%`/`400%` 文本缩放、撤权收敛与崩溃恢复）。
 - **OS 沙箱与离线安装包**：**6/6** OS 内核探针已在 **macOS Seatbelt** 与 **Linux `bwrap`**（Ubuntu GitHub Actions CI：断网、只读挂载、`RLIMIT_CPU` `SIGXCPU`、零孤儿进程）真机验证通过，并完成空缓存离线压缩包验收（`npm run test:package`）。
