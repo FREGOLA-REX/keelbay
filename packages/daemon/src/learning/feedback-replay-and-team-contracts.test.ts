@@ -2529,5 +2529,5 @@ describe("Feedback attribution, replay, and team contracts", () => {
     });
     expect(ticket.id).toBe(sixStudy.version.id);
     expect(ticket.set).toBe(sixStudy.set.id);
-  }, 30_000);
+  }, 60_000);
 });

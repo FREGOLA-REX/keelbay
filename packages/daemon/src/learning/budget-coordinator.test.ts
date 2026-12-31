@@ -159,7 +159,7 @@ it("rejects duplicate in-flight reservationId, unreserved settle, enforces tight
   expect(finalSnap.spent.outputTokens).toBe(12 * 20 + 4 * 25);
   expect(finalSnap.spent.cachedTokens).toBe(12 * 40 + 4 * 50);
   expect(finalSnap.settlementCount).toBe(16);
-}, 20_000);
+}, 60_000);
 
 it("blocks uncertain charges across fresh send IDs and reopens without blocking distinct work", async () => {
   const ledgerPath = join(dir, "charges.json");

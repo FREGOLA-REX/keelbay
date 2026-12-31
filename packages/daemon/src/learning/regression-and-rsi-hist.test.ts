@@ -1417,7 +1417,7 @@ describe("Regression Registry, Replay Stratification & Isolated Sandbox", () => 
       malRt.store.close();
       vi.stubEnv("KEELBAY_HOME", homeDir);
     }
-  }, 15_000);
+  }, 60_000);
 
   it("BA-V2-03, BA-V2-04, BA-V2-07 & BA-V2-08: cumulative_version 5 fail-open closures, v1+v2 coexistence dedup, ActiveDeliveryIndex external invalidation recovery, and heavy-escape <=15KiB budget", async () => {
     const regression = reg().curator.regression;

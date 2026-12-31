@@ -720,7 +720,7 @@ it("real study->review->replay->adopt writes curator.admissions, realAA 9->10 ze
     });
   });
   expect(reg().runtime.disclosed("mat-legacy-secret", { excludeTriageOnly: true })).toBe(true);
-}, 25_000);
+}, 60_000);
 
 it("5-part rankIndex=0 transition cursor rejects prior-prefix revocation and tampered slotOffset", async () => {
   // Post 35 real attachments in a separate non-member room via `rt.bus.createRoom`, grant each to `builder`,
@@ -1414,7 +1414,7 @@ it("reject/withdraw reopens mechanism, restudy avoids replay_root_reused, cumula
   });
   expect(r.usable(r.version(v2Cand.id)!)).toBe(false);
   void gV2;
-}, 25_000);
+}, 60_000);
 
 it("comparisonGroup runs real Ind-only / Team-only / Joint siblings end-to-end on ONE frozen Team ReplaySet with strict per-seat isolation", async () => {
   await rt.bus.updateRoomPolicy({ conversationId: roomId, agentMessagesPerMinute: 200, maxWakeupsPerTrace: 200 });

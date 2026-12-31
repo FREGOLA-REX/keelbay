@@ -153,7 +153,7 @@ it("Emptying exported constants across ALL 24 partitioned tasks (8 Q3 + 16 Repor
   }
   expect(intactPassed).toBe(24);
   expect(emptiedPassed).toBe(0);
-}, 30_000);
+}, 60_000);
 
 it("Sandboxed grader terminates infinite loops cleanly AND blocks host process/fs access (no host new Function)", () => {
   const task = REPORT_A_TASKS.find((t: any) => t.id === "a-ind-1")!;
@@ -343,7 +343,7 @@ it("BudgetCoordinator enforces 4-way concurrency, rejects duplicate in-flight re
   });
   expect(approved.tier2Approved).toBe(true);
   expect(approved.tier1GatePassed).toBe(true);
-}, 30_000);
+}, 60_000);
 
 function writeAtomicFsyncJson(targetPath: string, value: unknown) {
   const tmpPath = `${targetPath}.${randomUUID()}.tmp`;

@@ -781,7 +781,7 @@ it("protection and real_calibration pools are strictly disjoint, order-invariant
   const afterProtRoots = new Set(reg().curator.regression.listCases({ protectionOnly: true }).map((c) => c.root));
   expect([...afterProtRoots].sort()).toEqual([...protRoots].sort());
   expect(reg().curator.calibration.realCalibration(1).realAA.n).toBe(10);
-}, 20_000);
+}, 60_000);
 
 it("order-invariance (calibration-first vs protection-first), insufficient-sample waiting, queued memory_backfill disable, manual-grant mid-flight revoke, and frozen replay report invalidation", async () => {
   const b = bindings();

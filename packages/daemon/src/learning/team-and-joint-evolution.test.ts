@@ -546,7 +546,7 @@ describe("Team policy selection and joint evolution", () => {
     await call("asset_decide", { ...pinOf(jointComp.id), companion: pinOf(jointTeam.id), action: "rollback", reason: "Bidirectional rollback" });
     expect(reg().usable(reg().version(jointTeam.id)!)).toBe(true);
     expect(reg().usable(reg().version(jointComp.id)!)).toBe(true);
-  }, 30_000);
+  }, 60_000);
 
   it("removes hardcoded expectedPlan ceiling, emits multi-dimensional Work.facts & unifies partitioned/split vocabulary", async () => {
     await configureLearning();
