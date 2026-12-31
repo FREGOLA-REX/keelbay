@@ -406,7 +406,8 @@ export function streamEvents(
     if (event.seq <= lastSentSeq) return;
     const frame = `id: ${event.seq}\nevent: bus\ndata: ${JSON.stringify(event)}\n\n`;
     const frameBytes = Buffer.byteLength(frame, "utf8");
-    const bufferedBytes = pendingBusBytes + res.writableLength + (res.socket?.writableLength ?? 0);
+    // ServerResponse.writableLength overlaps socket.writableLength on Node 24+; take max instead of summing twice.
+    const bufferedBytes = pendingBusBytes + Math.max(res.writableLength, res.socket?.writableLength ?? 0);
     if (!catchupDone || congested) {
       if (pendingBus.length >= lane1MaxPendingEvents || bufferedBytes + frameBytes > lane1MaxBufferBytes) {
         disconnectSlowSubscriber();

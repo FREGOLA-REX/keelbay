@@ -59,6 +59,7 @@ function openSse(
     frames: SseFrame[];
     rawChunks: string[];
     closed: Promise<void>;
+    isClosed: () => boolean;
     close: () => void;
   }>((resolve, reject) => {
     const req = httpRequest(
@@ -67,9 +68,13 @@ function openSse(
         const frames: SseFrame[] = [];
         const rawChunks: string[] = [];
         let buf = "";
+        let closedFlag = false;
         let resolveClosed!: () => void;
         const closed = new Promise<void>((r) => {
-          resolveClosed = r;
+          resolveClosed = () => {
+            closedFlag = true;
+            r();
+          };
         });
         res.setEncoding("utf8");
         res.on("data", (chunk: string) => {
@@ -100,6 +105,7 @@ function openSse(
           frames,
           rawChunks,
           closed,
+          isClosed: () => closedFlag,
           close: () => {
             req.destroy();
             res.destroy();
@@ -112,12 +118,14 @@ function openSse(
   });
 }
 
-async function waitFor<T>(fn: () => T | undefined, timeoutMs = 4000): Promise<T> {
+async function waitFor<T>(fn: () => T | undefined, timeoutMs = 4000, debug?: () => string): Promise<T> {
   const deadline = Date.now() + timeoutMs;
   for (;;) {
     const val = fn();
     if (val !== undefined) return val;
-    if (Date.now() > deadline) throw new Error("waitFor timed out");
+    if (Date.now() > deadline) {
+      throw new Error(debug ? `waitFor timed out (${debug()})` : "waitFor timed out");
+    }
     await new Promise((r) => setTimeout(r, 15));
   }
 }
@@ -664,16 +672,21 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
       const afterBusSeq = runtime.bus.events.at(-1)!.seq;
       expect(afterBusSeq).toBeGreaterThan(beforeBusSeq);
 
-      // Resume before 400ms congestion timeout -> socket drains & recovers!
-      slow.res.socket?.resume();
+      // Resume consumer before underlying socket so Node 24 HTTP parser drains immediately without re-pausing.
       slow.res.resume();
+      slow.res.socket?.resume();
 
-      await waitFor(() => {
-        const receivedBus = slow.frames
-          .filter((f) => f.event === "bus" && f.id)
-          .map((f) => Number(f.id));
-        return receivedBus.includes(afterBusSeq) ? receivedBus : undefined;
-      }, 12_000);
+      await waitFor(
+        () => {
+          const receivedBus = slow.frames
+            .filter((f) => f.event === "bus" && f.id)
+            .map((f) => Number(f.id));
+          return receivedBus.includes(afterBusSeq) ? receivedBus : undefined;
+        },
+        12_000,
+        () =>
+          `partA slowClosed=${slow.isClosed()} frames=${slow.frames.length} chunks=${slow.rawChunks.length} busSeqs=${JSON.stringify(slow.frames.filter((f) => f.event === "bus").map((f) => f.id))} want=${afterBusSeq} resPaused=${slow.res.isPaused()} sockPaused=${slow.res.socket?.isPaused()}`,
+      );
 
       // Verify ALL Lane 1 BusEvents after beforeBusSeq arrived without a single gap!
       const busSeqs = slow.frames
@@ -1150,6 +1163,8 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
           () =>
             healthy.frames.some((f) => f.event === "bus" && Number(f.id) === finalSeq) ? true : undefined,
           12_000,
+          () =>
+            `lane1 healthyClosed=${healthy.isClosed()} frames=${healthy.frames.length} chunks=${healthy.rawChunks.length} lastBus=${healthy.frames.filter((f) => f.event === "bus").at(-1)?.id} want=${finalSeq}`,
         );
 
         // Slow client reconnects using `Last-Event-ID: rawSlow.lastSeq` -> receives EVERY single authoritative BusEvent losslessly!
