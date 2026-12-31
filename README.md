@@ -26,6 +26,13 @@
   <img src="docs/assets/demo.gif" width="900" alt="Keelbay interactive workbench: Workspace overview, Delivery and live Git Worktree Diff, side-by-side Reader, read-only Ask Aside, live streaming multi-host Room, Flow graph, and governed Learning proposals">
 </p>
 
+<details>
+<summary><b>Watch full 1080p interactive walkthrough (49s HD video)</b></summary>
+
+https://github.com/user-attachments/assets/fc3fd969-8743-426d-b407-74a05660b664
+
+</details>
+
 Codex implemented the patch in one terminal. Claude Code reviewed it in another. Tomorrow you open Antigravity. Without a shared local workspace, you are stuck copy-pasting diffs, chasing stale reviews, and re-explaining decisions.
 
 **Keelbay** connects your existing local coding agents into one fast, local-first workspace — keeping your native accounts, subscriptions, and sandboxes while adding **isolated Git Worktrees**, **independent blind review pinned to exact file hashes**, **governed local memory**, and **evidence-gated self-improvement**.

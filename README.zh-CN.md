@@ -26,6 +26,13 @@
   <img src="docs/assets/demo.gif" width="900" alt="Keelbay 交互式工作台演示：工作空间总览、交付与实时 Git Worktree Diff、右侧阅读器、只读旁问、多宿主实时房间、协作流程图与受控学习提案">
 </p>
 
+<details>
+<summary><b>观看 1080p 完整真实交互演示视频（49 秒高清）</b></summary>
+
+https://github.com/user-attachments/assets/fc3fd969-8743-426d-b407-74a05660b664
+
+</details>
+
 Codex 在一个终端改完了补丁，Claude Code 在另一个终端做了盲审，第二天你切到 Antigravity 继续推进。如果没有统一的本地协作工作空间，你只能反复复制 Diff、追查旧版本评论并重新解释上下文。
 
 **Keelbay** 把你本机已有的编程 Agent 接入同一个轻量快速的本地优先工作台：保留各自原生账号、订阅与沙盒，补齐 **隔离 Git Worktree**、**基于精确文件哈希的独立盲审**、**受控本地记忆与一键零明文遗忘**，以及 **经过实证验证的自我演进**。
