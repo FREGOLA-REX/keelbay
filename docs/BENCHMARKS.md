@@ -19,6 +19,7 @@ Measured on Apple Silicon (`macOS`, Node.js 24, quiet host) with native TypeScri
 | Crash recovery, revocation & live multi-host E2E | Dual-instance isolated self-bootstrap (`SIGKILL` recovery + revocation probes) + live 4-call multi-host blind-review run | `SIGKILL` crash recovery **189.9 ms** (**0** duplicate dispatches, **0** lost state; `168 ms` on Node 24 residency audit); instant revocation **2.98 ms** (**0** leaks); live 4-call multi-host E2E **52 s** with **0 retries** (`61,008` tokens) |
 | Live daemon end-to-end telemetry | Sustained interactive HTTP + SQLite + SSE + 45-message UI burst + FTS5 search + Ask Aside | Peak RSS **181.3 MiB**; HTTP **P95 2.07 ms**; `POST + SQLite + SSE` roundtrip **P95 5.37 ms**; 45-burst UI render **P95 45.7–48.0 ms**; search **P95 4.30 ms**; Ask Aside **P95 3.14 ms** |
 | Progressive context supply budget | Single-step scoped worker tool catalog + paginated diffs | Scoped worker tool schema **8.4 KiB** (`<= 9 KiB`, vs `20.0 KiB` untrimmed); large worktree diff summary **< 4 KiB** with UTF-8-safe `<= 14 KiB` pagination |
+| SSE drain backpressure livelock regression (`commit 092f9fe`, `turn-progress-and-sse.test.ts`) | `90 × 60 KiB` loopback TCP saturation followed by 64-message Lane-1 flood on Node 24 (`nodejs/node#66924` workaround active) | Pre-fix: `65 KiB` active snapshot > `64 KiB` `highWaterMark` self-triggered `onDrain` at `droppedFrames = 0` (**12,133** frames, **+469 MiB** heap). Post-fix (`droppedFrames > 0` gate): **354** frames, locked in CI at `heapDeltaMiB < 64` and `healthySnapshots <= 95` |
 
 ## Dual-Layer Self-Improvement
 
@@ -31,11 +32,11 @@ Evaluated under fixed authorization boundaries, explicit original reading, and i
 
 ## Memory and Governance
 
-Evaluated across 14 live-model scenarios (60 primary runs) plus deterministic revocation and isolation checks:
+Evaluated across 14 live-model scenarios (60 primary runs), including the 10-task paired Memory Harness M1 cohort (`N=10`), plus deterministic revocation and isolation checks:
 
-- **Formal delivery accuracy**: improved from **5/10** (memory off) to **9/10** (`auto-hybrid` governed memory).
-- **Context efficiency (`auto-hybrid` vs `off`)**: tool calls **-53%**, original bytes read **-72%**, input tokens **-28%**.
-- **Revocation boundary**: **2/2** live revocation scenarios cleared downstream access immediately with zero plaintext left on disk.
+- **Formal delivery accuracy (`N=10` paired cohort, Memory Harness M1)**: improved from **5/10** (memory off; `9/10` answer-only) to **9/10** (`auto-hybrid` governed memory; `10/10` answer-only).
+- **Context efficiency (`auto-hybrid` vs `off`, same `N=10` paired cohort)**: tool calls **-53.1%**, original bytes read **-71.8%**, input tokens **-27.6%**.
+- **Revocation boundary**: **2/2** live revocation scenarios cleared downstream access immediately, purging SQLite/FTS5/WAL rows and leaving only an HMAC tombstone to block revival (filesystem layers such as APFS snapshots or SSD wear leveling remain outside userspace SQLite control).
 
 ## Local MLX Semantic Retrieval
 
@@ -65,4 +66,4 @@ npm run build -w @keelbay/web
   - `@keelbay/web`: `1` file / `6` tests (`apps/web/tests/delivery-conclusion.test.mjs`)
   - End-to-end deterministic path scripts: `scripts/refund-path.mjs` and `scripts/snapshot-path.mjs`
 - **Zero-Modal Chromium E2E (`npm run test:web`)**: **34** active browser suites (**68** invocations across EN/ZH, Light/Dark, keyboard navigation, CJK IME, `320–1440px` viewports, `200%`/`400%` text zoom, disconnect revocation, and crash recovery).
-- **OS Sandbox & Packaging**: **6/6** macOS Seatbelt kernel probes (`sandbox-exec` deny-default file/loopback/fork/secret checks) and clean empty-cache offline tarball acceptance (`npm run test:package`).
+- **OS Sandbox & Packaging**: **6/6** OS kernel probes verified live on both **macOS Seatbelt** (`sandbox-exec`) and **Linux `bwrap`** (Ubuntu GitHub Actions CI: network denial, read-only mounts, `RLIMIT_CPU` `SIGXCPU`, zero orphans) plus clean empty-cache offline tarball acceptance (`npm run test:package`).

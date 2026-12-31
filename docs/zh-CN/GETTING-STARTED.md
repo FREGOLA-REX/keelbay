@@ -2,7 +2,7 @@
 
 [返回中文首页](../../README.zh-CN.md) · [English Version](../GETTING-STARTED.md)
 
-Keelbay 将你本机已有的编程 Agent（**Codex**、**Claude Code** 与 **Antigravity**）连接到运行在 `127.0.0.1` 的本地优先协作工作空间，同时完整保留各自的原生账号、订阅与沙盒。
+Keelbay 将你本机已有的编程 Agent（**Codex**、**Claude Code** 与 **Antigravity**）连接到运行在 `127.0.0.1` 的本地优先协作工作空间，同时完整保留各自的原生账号、订阅与沙箱。
 
 ## 环境要求
 
@@ -70,4 +70,4 @@ keelbay up
 
 ## 升级与备份
 
-跨版本升级前请先停止旧守护进程并私密备份 `~/.keelbay`。Keelbay 在启动与只读巡检阶段均执行失败关闭的单调 SQLite Schema 版本校验，防止意外降级损坏库文件。
+跨版本升级前请先停止旧守护进程并私密备份 `~/.keelbay`。Keelbay 在启动与只读巡检阶段均执行默认拒绝（fail-closed）的单调 SQLite Schema 版本校验，防止意外降级损坏库文件。

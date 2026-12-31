@@ -2,7 +2,7 @@
 
 [返回中文首页](../../README.zh-CN.md) · [English Version](../BENCHMARKS.md)
 
-Keelbay 严格区分离线确定性工程检查、静默宿主运行时基准与真实模型评测。离线单测绝不冒充真实模型收益，所有实测分母与适用边界均如实分列、不跨批次合并计分。
+Keelbay 严格区分离线确定性工程检查、本机空载运行时基准与真实模型评测。离线单测不会冒充真实模型收益，所有实测分母与适用边界均如实分列、不跨批次合并计分。
 
 <p align="center">
   <img src="../assets/zh-CN/benchmarks.svg" width="900" alt="Keelbay 实测效果可视化基准图">
@@ -10,7 +10,7 @@ Keelbay 严格区分离线确定性工程检查、静默宿主运行时基准与
 
 ## 运行时性能
 
-在 Apple Silicon（macOS、Node.js 24、静默宿主）下对原生 TypeScript 工作台与 SQLite WAL 守护进程实测：
+在 Apple Silicon（macOS、Node.js 24、本机空载环境）下对原生 TypeScript 工作台与 SQLite WAL 守护进程实测：
 
 | 评测项 | 负载规模 | 实测结果 |
 | --- | --- | --- |
@@ -19,6 +19,7 @@ Keelbay 严格区分离线确定性工程检查、静默宿主运行时基准与
 | 强杀崩溃恢复、热撤权与真实多宿主 E2E | 双实例隔离自举演练（`SIGKILL` 恢复 + 撤权探针）+ 真实 4 次调用多宿主盲审演练 | `SIGKILL` 强杀恢复 **189.9 ms**（**0** 重复派发、**0** 状态丢失；Node 24 驻留审计 `168 ms`）；热撤权阻断 **2.98 ms**（**0** 泄露）；真实多宿主 4 调用端到端 **52 s · 0 重试**（`61,008` tokens） |
 | 独立守护进程端到端综合遥测 | 持续交互 HTTP + SQLite + SSE + 45 连发界面 + FTS5 搜索 + 只读旁问 | 峰值 RSS **181.3 MiB**；HTTP **P95 2.07 ms**；`POST + SQLite + SSE` 全往返 **P95 5.37 ms**；45 连发界面渲染 **P95 45.7–48.0 ms**；搜索 **P95 4.30 ms**；旁问 **P95 3.14 ms** |
 | 按需渐进供给载荷门禁 | 单步执行者工具目录 + 分段 Diff | 单步工具 Schema **8.4 KiB**（`<= 9 KiB`，对比未裁剪 `20.0 KiB`）；大 Worktree Diff 摘要 **< 4 KiB**，UTF-8 安全分段分页 `<= 14 KiB` |
+| SSE drain 背压活锁回归（`commit 092f9fe`，`turn-progress-and-sse.test.ts`） | Node 24 下先注入 `90 × 60 KiB` 打满回环 TCP 缓冲区，再发起 64 条 Lane-1 消息洪峰（已开启 `nodejs/node#66924` UTF-8 Buffer 绕行） | 修复前：`65 KiB` 活跃快照超过 `64 KiB` `highWaterMark`，在 `droppedFrames = 0` 时自激重触发 `onDrain`（**12,133** 帧、堆增 **+469 MiB**）；修复后（按 `droppedFrames > 0` 门控）：压回 **354** 帧，并由 CI 锁定 `heapDeltaMiB < 64` 与 `healthySnapshots <= 95` |
 
 ## 双层自我演进评估
 
@@ -31,11 +32,11 @@ Keelbay 严格区分离线确定性工程检查、静默宿主运行时基准与
 
 ## 记忆与治理评估
 
-在 14 个真实模型场景（60 次主测）叠加确定性撤权与隔离测试上验证：
+在 14 个真实模型场景（60 次主测，含 `N=10` 配对记忆评测集 Memory Harness M1）叠加确定性清除与隔离测试上验证：
 
-- **正式交付正确率**：由关闭记忆的 **5/10** 提升至 `auto-hybrid` 受控记忆的 **9/10**。
-- **上下文效率（`auto-hybrid` 对比 `off`）**：工具调用 **-53%**，读取原件字节 **-72%**，输入 Token **-28%**。
-- **撤权边界**：**2/2** 真实撤权场景即时阻断下游可见性且磁盘零明文残留。
+- **正式交付正确率（`N=10` 配对记忆评测集 M1）**：由关闭记忆的 **5/10**（仅答对 `9/10`）提升至 `auto-hybrid` 受控记忆的 **9/10**（仅答对 `10/10`）。
+- **上下文效率（`auto-hybrid` 对比 `off`，同组 `N=10` 配对集）**：工具调用 **-53.1%**，读取原件字节 **-71.8%**，输入 Token **-27.6%**。
+- **清除与防复活边界**：**2/2** 真实撤销场景即时阻断下游可见性，清除 SQLite/FTS5/WAL 明文记录并仅保留 HMAC 墓碑防止复活（SSD 磨损均衡与 APFS 快照等底层机制超出用户态 SQLite 控制范围）。
 
 ## 本地 MLX 语义精排
 
@@ -65,4 +66,4 @@ npm run build -w @keelbay/web
   - `@keelbay/web`：`1` 文件 / `6` 用例（`apps/web/tests/delivery-conclusion.test.mjs`）
   - 确定性端到端路径脚本：`scripts/refund-path.mjs` 与 `scripts/snapshot-path.mjs`
 - **零弹窗 Chromium 端到端套件（`npm run test:web`）**：**34** 套现役浏览器套件（**68** 项调用，覆盖中英文、深浅色、纯键盘导航、中文 IME、`320–1440px` 视口、`200%`/`400%` 文本缩放、撤权收敛与崩溃恢复）。
-- **OS 沙盒与离线安装包**：**6/6** macOS Seatbelt 内核探针（断网、凭据路径、进程派生拒止）及空缓存离线压缩包验收（`npm run test:package`）。
+- **OS 沙箱与离线安装包**：**6/6** OS 内核探针已在 **macOS Seatbelt** 与 **Linux `bwrap`**（Ubuntu GitHub Actions CI：断网、只读挂载、`RLIMIT_CPU` `SIGXCPU`、零孤儿进程）真机验证通过，并完成空缓存离线压缩包验收（`npm run test:package`）。
