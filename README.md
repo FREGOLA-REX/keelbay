@@ -163,6 +163,18 @@ Generate client configuration with `keelbay-mcp --print-config` (installed) or `
 
 </details>
 
+## Roadmap
+
+Contributions, RFCs, and PRs are warmly welcome across upcoming milestones:
+
+- [x] **v1.1.1** — Isolated Git Worktrees, exact SHA-256 blind review, zero-framework native TS UI (`161 MiB` RSS at 100k messages), governed local memory with one-click zero-plaintext forget, Dual-Layer RSI & Linux `bwrap` / macOS Seatbelt OS sandboxing
+- [ ] **Additional Coding Agent Host Adapters** — First-class native bridges for OpenCode, Aider, Gemini CLI, and Cursor CLI alongside Codex, Claude Code, and Antigravity *(PRs welcome)*
+- [ ] **One-Command Global CLI Package (`npx keelbay`)** — Published npm package and Homebrew tap for zero-clone onboarding
+- [ ] **Shareable Team Playbook & Guardrail Packs** — Portable, reviewable policy/checklist bundles that teams can version and verify through Keelbay's replay gate *(RFC & PRs welcome)*
+- [ ] **IDE & Terminal Status Companions** — Lightweight status bar / CLI watchers for active worktrees, pending blind reviews, and `Needs you` approvals *(Good first PRs)*
+
+Interested in helping? Check [`help wanted`](https://github.com/FREGOLA-REX/keelbay/labels/help%20wanted) issues, share ideas in [Discussions](https://github.com/FREGOLA-REX/keelbay/discussions), or read [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Documentation
 
 - [Getting Started](docs/GETTING-STARTED.md) — 30-second demo, connecting live hosts, offline packaging, and optional local MLX setup

@@ -32,6 +32,15 @@ npm run build -w @keelbay/web
 3. **Isolated test data**: Automated tests and verification scripts must use temporary `KEELBAY_HOME` directories and never read or write the user's real `~/.keelbay` directory.
 4. **Honest documentation**: Update the relevant English (`docs/`) and Chinese (`docs/zh-CN/`) docs when changing user-visible behavior or contracts.
 
+## Where Contributions Are Most Welcome
+
+Check open [`help wanted`](https://github.com/FREGOLA-REX/keelbay/labels/help%20wanted) and [`good first issue`](https://github.com/FREGOLA-REX/keelbay/labels/good%20first%20issue) issues before starting larger features. High-impact areas include:
+
+- **Host Adapters (`packages/adapters`)**: Native bridges for additional local coding agents (OpenCode, Aider, Gemini CLI, Cursor CLI) preserving each tool's native auth and sandbox.
+- **Worktree & Git Ergonomics**: Cross-platform Git edge cases, submodule/monorepo workflows, and diff viewer enhancements.
+- **Replay & Guardrail Packs**: Reusable deterministic verifiers and review checklists under Keelbay's OS-sandboxed gate.
+- **Lightweight Companion Tooling & Localization**: Terminal status watchers, IDE extensions, and additional UI locales while keeping `apps/web` strictly zero-framework native TypeScript.
+
 ## Pull Request Checklist
 
 - [ ] Changes are scoped to a clear problem with unit or integration regression tests.

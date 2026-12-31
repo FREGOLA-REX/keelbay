@@ -163,6 +163,18 @@ npm run up
 
 </details>
 
+## 演进路线图（Roadmap）
+
+欢迎社区参与设计讨论、提交 RFC 或 Pull Request：
+
+- [x] **v1.1.1** — 隔离 Git Worktree、精确 SHA-256 独立盲审、零框架原生 TS 界面（10 万消息常驻 `161 MiB`）、受控本地记忆与一键零明文遗忘、双层 RSI 以及 macOS Seatbelt / Linux `bwrap` 沙箱
+- [ ] **更多编程 Agent 宿主适配器** — 在 Codex、Claude Code、Antigravity 之外，扩展原生支持 OpenCode、Aider、Gemini CLI 与 Cursor CLI *（欢迎 PR）*
+- [ ] **一键全局安装分发（`npx keelbay`）** — 发布 npm 官方包与 Homebrew Tap，实现零克隆即开即用
+- [ ] **可共享团队规则包与安全守卫集** — 支持团队将经过回放门禁验证的审查清单与协作规范导出、版本化与复用 *（欢迎参与 RFC 与 PR）*
+- [ ] **IDE 与终端轻量状态伴侣** — 实时展示活跃 Worktree、待盲审交付件与 `Needs you` 审批提醒 *（适合首次 PR）*
+
+欢迎查看 [`help wanted`](https://github.com/FREGOLA-REX/keelbay/labels/help%20wanted) 议题、在 [Discussions](https://github.com/FREGOLA-REX/keelbay/discussions) 交流想法，或阅读 [贡献指南](CONTRIBUTING.md)。
+
 ## 文档
 
 - [快速上手指南](docs/zh-CN/GETTING-STARTED.md) —— 30 秒交互体验、接入本机宿主、离线打包与可选 MLX 语义精排
