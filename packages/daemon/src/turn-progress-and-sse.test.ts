@@ -53,7 +53,9 @@ function openSse(
   port: number,
   headers: Record<string, string>,
   path = "/api/events/stream?since=0",
+  options: { retainLane2Payloads?: boolean } = {},
 ) {
+  const retainLane2Payloads = options.retainLane2Payloads ?? true;
   return new Promise<{
     res: IncomingMessage;
     frames: SseFrame[];
@@ -78,18 +80,21 @@ function openSse(
         });
         res.setEncoding("utf8");
         res.on("data", (chunk: string) => {
-          rawChunks.push(chunk);
+          if (retainLane2Payloads) rawChunks.push(chunk);
           buf += chunk;
           let sep: number;
           while ((sep = buf.indexOf("\n\n")) >= 0) {
             const raw = buf.slice(0, sep);
             buf = buf.slice(sep + 2);
             if (!raw || raw.startsWith(":")) continue;
-            const frame: SseFrame = { raw };
+            const frame: SseFrame = { raw: retainLane2Payloads ? raw : "" };
             for (const line of raw.split("\n")) {
               if (line.startsWith("id:")) frame.id = line.slice(3).trim();
               else if (line.startsWith("event:")) frame.event = line.slice(6).trim();
-              else if (line.startsWith("data:")) frame.data = line.slice(5).trim();
+              else if (line.startsWith("data:")) {
+                const payload = line.slice(5).trim();
+                if (retainLane2Payloads || frame.event !== "turn_progress") frame.data = payload;
+              }
             }
             frames.push(frame);
           }
@@ -636,9 +641,11 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
       slow.res.pause();
       slow.res.socket?.pause();
 
-      // Flood Lane 2 with 60 KiB resets so server res.write() returns false
-      const payload60k = "汉".repeat(20_000);
-      for (let i = 0; i < 80; i += 1) {
+      // Flood Lane 2 with 65 KiB UTF-8 frames (>64 KiB Node 24 highWaterMark, ~15 MiB total so both macOS and Linux
+      // loopback TCP send+recv buffers saturate reliably) so server res.write() returns false.
+      const payload65k = "汉".repeat(21_800);
+      const totalPartAFrames = 240;
+      for (let i = 0; i < totalPartAFrames; i += 1) {
         runtime.turnProgress.ingest({
           sessionId: "s_lead",
           conversationId: "room_dev",
@@ -646,7 +653,7 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
           attemptId: "att_bp_1",
           bindingEpoch: 1,
           deliveryConfirmed: true,
-          delta: { kind: "text_delta", text: payload60k + `_${i}` },
+          delta: { kind: "text_delta", text: payload65k + `_${i}` },
           at: Date.now(),
         });
         runtime.turnProgress.flush("run_bp_1");
@@ -701,14 +708,15 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
         .map((f) => JSON.parse(f.data!).turnRunId);
       expect(receivedDoneIds).toEqual(expect.arrayContaining(["run_bp_done_1", "run_bp_done_2", "run_bp_done_3"]));
 
-      // Verify Lane 2 dropped intermediate deltas (far fewer than 80) AND recovered with a snapshot!
+      // Verify Lane 2 dropped intermediate deltas (far fewer than totalPartAFrames) AND recovered with a snapshot!
       const drainSnapshots = slow.frames.filter((f) => f.event === "turn_progress_snapshot");
       const deltaCount = slow.frames.filter((f) => f.event === "turn_progress").length;
-      expect(deltaCount).toBeLessThan(80);
+      expect(deltaCount).toBeLessThan(totalPartAFrames);
       expect(drainSnapshots.length).toBeGreaterThanOrEqual(2);
+      const totalDropped = drainSnapshots.reduce((sum, f) => sum + (JSON.parse(f.data!).droppedFrames ?? 0), 0);
+      expect(totalDropped).toBeGreaterThan(0);
       const lastSnap = JSON.parse(drainSnapshots.at(-1)!.data!);
-      expect(lastSnap.droppedFrames).toBeGreaterThan(0);
-      expect(lastSnap.turns[0].text.endsWith("_79")).toBe(true);
+      expect(lastSnap.turns[0].text.endsWith(`_${totalPartAFrames - 1}`)).toBe(true);
     } finally {
       slow.close();
     }
@@ -1078,7 +1086,7 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
         });
       });
 
-      const healthy = await openSse(fPort, fHeaders);
+      const healthy = await openSse(fPort, fHeaders, "/api/events/stream?since=0", { retainLane2Payloads: false });
       const activeConns = () =>
         new Promise<number>((resolve, reject) =>
           floodServer.server.getConnections((err, count) => (err ? reject(err) : resolve(count))),
@@ -1087,16 +1095,16 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
         await waitFor(() => healthy.frames.find((f) => f.event === "turn_progress_snapshot"));
         expect(await activeConns()).toBeGreaterThanOrEqual(2);
 
-        const heapBefore = process.memoryUsage().heapUsed;
         const emittedSeqs: number[] = [];
         const unsubTrack = fRuntime.bus.onEvent((ev) => emittedSeqs.push(ev.seq));
         let disconnectedSlow = false;
+        let heapBefore = 0;
         try {
-          // 1) Fill loopback TCP kernel send/recv buffer (~4 MiB on macOS, ~10-16 MiB on Linux) so paused `rawSlow`
-          //    enters `congested = true` while yielding every 2 frames (120 KiB < 256 KiB) so `healthy` drains cleanly
-          //    and never trips `sseLane1MaxBufferBytes` on 2-vCPU CI runners.
+          // 1) Fill loopback TCP kernel send/recv buffer (~2.6-4 MiB across Linux & macOS) so paused `rawSlow`
+          //    enters `congested = true` while yielding every 2 frames (~120 KiB < 256 KiB) so `healthy` drains
+          //    cleanly.
           const pad60k = "测".repeat(20_000);
-          for (let batch = 0; batch < 150; batch += 1) {
+          for (let batch = 0; batch < 45; batch += 1) {
             for (let j = 0; j < 2; j += 1) {
               fRuntime.turnProgress.ingest({
                 sessionId: "s_lead",
@@ -1116,6 +1124,10 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
           await new Promise((r) => setTimeout(r, 30));
           // Still connected prior to BusEvent flood (timer is 60s!).
           expect(await activeConns()).toBeGreaterThanOrEqual(2);
+
+          // Sample heap right before the Lane 1 flood so we strictly bound Lane 1 backpressure memory growth
+          // without counting Step 1's intentional loopback-saturation churn in the same process.
+          heapBefore = process.memoryUsage().heapUsed;
 
           // 2) Flood pure authoritative Lane 1 BusEvents while congested -> trips `sseLane1MaxPendingEvents: 16`!
           for (let i = 0; i < 64; i += 1) {

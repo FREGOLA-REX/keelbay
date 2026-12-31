@@ -202,6 +202,7 @@ export function streamEvents(
     unsubscribeRevoke?.();
     unsubscribeBus = unsubscribeDelta = unsubscribeDone = unsubscribeRevoke = undefined;
     res.off("drain", onDrain);
+    res.socket?.off("drain", onDrain);
     res.off("close", cleanup);
     res.off("error", cleanup);
     req.off("close", cleanup);
@@ -246,7 +247,9 @@ export function streamEvents(
       cleanup();
       return false;
     }
-    try { return res.write(chunk); } catch {
+    // Pre-encode UTF-8 to a raw Buffer so chunked ServerResponse never hits Node 24.22+
+    // non-ASCII string drain stalls (nodejs/node#66924 / #66781).
+    try { return res.write(Buffer.from(chunk, "utf8")); } catch {
       cleanup();
       return false;
     }
@@ -258,6 +261,7 @@ export function streamEvents(
     congestionTimer = setTimeout(disconnectSlowSubscriber, congestionTimeoutMs);
     congestionTimer.unref();
     res.once("drain", onDrain);
+    res.socket?.once("drain", onDrain);
   };
 
   const emitProgressSnapshot = (dropped: number) => {
@@ -355,8 +359,10 @@ export function streamEvents(
   };
 
   function onDrain() {
-    if (closed) return;
+    if (closed || !congested) return;
     congested = false;
+    res.off("drain", onDrain);
+    res.socket?.off("drain", onDrain);
     if (congestionTimer) {
       clearTimeout(congestionTimer);
       congestionTimer = undefined;
