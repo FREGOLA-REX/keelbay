@@ -5,7 +5,7 @@
 <h1 align="center">Keelbay</h1>
 
 <p align="center">
-  <b>Run Codex, Claude Code, and Antigravity side by side — each in its own Git worktree, with independent blind review and local memory you control.</b>
+  <b>Run Codex, Claude Code, and Antigravity side by side — with persistent native sessions, governed local memory, dual-layer self-improvement, and isolated Git worktree blind review.</b>
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@ https://github.com/user-attachments/assets/fc3fd969-8743-426d-b407-74a05660b664
 
 Codex implemented the patch in one terminal. Claude Code reviewed it in another. Tomorrow you open Antigravity. Without a shared local workspace, you are stuck copy-pasting diffs, chasing stale reviews, and re-explaining decisions.
 
-**Keelbay** spawns the official coding CLIs already installed on your machine inside one local-first workspace. It never reads, extracts, stores, or proxies your OAuth tokens, while adding **isolated Git Worktrees**, **independent blind review pinned to exact file hashes**, **governed local memory**, and **evidence-gated self-improvement**.
+**Keelbay** spawns the official coding CLIs already installed on your machine inside one persistent local-first workspace. It never reads, extracts, stores, or proxies your OAuth tokens, while adding **persistent native multi-host sessions & isolated Git Worktrees**, **governed cross-session local memory**, **evidence-gated dual-layer self-improvement (RSI)**, and **independent SHA-256 blind review**.
 
 [30-second demo](#30-second-interactive-demo) · [Why Keelbay](#why-keelbay) · [Compare](#how-keelbay-compares) · [Screenshots](#screenshots) · [How it works](#how-it-works) · [Measured impact](#measured-impact) · [MCP](#connect-mcp) · [Docs](#documentation)
 
@@ -64,12 +64,12 @@ Your real workspace data stays strictly local in `~/.keelbay` (`KEELBAY_HOME`). 
 
 ## Why Keelbay
 
-- **Isolated Git Worktrees + live crash takeover.** Every step runs on its own branch and folder with dirty-tree guards and OS-kernel workdir leases. If one host stalls mid-task, rebind the active dirty worktree to another host with zero lost edits.
-- **Adversarial blind review you cannot game.** Supports sealed blind first-drafts before execution, forces full-original reading (`422 incomplete_original`), pins approval to exact SHA-256 hashes (`409 stale_input`), and blocks past authors across revisions from rotating into the reviewer seat.
-- **Delivery-first workbench built for speed.** Deliverables, live Git diffs, a 14-format side-by-side Reader (Shiki, Mermaid, KaTeX, table previews), read-only **Ask aside**, and live Codex & Antigravity (Gemini) quota checks in one zero-framework TypeScript UI (`400%` zoom, `320px` mobile).
-- **Honest live streaming & epistemic traceability.** Real-time host progress stays synchronized with seat counters and tears down instantly on disconnect; `keelbay_trace_resolve` separates chat self-reports from accepted work while verbatim `HandoffBrief`s auto-taint on drift.
-- **Governed local memory with polarity-aware forget.** Millisecond SQLite FTS5 search plus optional Apple Silicon MLX reranking (`5/10 → 9/10` formal accuracy, `-53.1%` tool calls). Clicking **Forget** redacts active SQLite rows, purges the FTS5 index, and leaves a polarity- and unit-aware HMAC tombstone.
-- **Evidence-gated self-improvement you control.** Personal checklists and team rules must pass held-out replays and OS-sandboxed safety checks first — dry-run candidate checklist proposals in isolation with **Try once**, click **Adopt**, or undo a single rule anytime with **Take back / Withdraw**.
+- **Persistent native multi-host sessions + isolated Git Worktrees.** Keep Codex, Claude Code, and Antigravity on their own native sessions, auth, and sandboxes inside shared project rooms. Every step runs in an isolated Git worktree with OS-kernel directory leases, and if one host stalls mid-task you can rebind the active dirty worktree to another host with zero lost edits.
+- **Governed cross-session local memory with polarity-aware forget.** Millisecond SQLite FTS5 search plus optional Apple Silicon MLX reranking keeps project norms and decisions across tools (`N=10` paired evals: `5/10 → 9/10` formal accuracy, `-53.1%` tool calls, `-27.6%` input tokens). Clicking **Forget** redacts active SQLite rows, purges FTS5, and leaves a polarity- and unit-aware HMAC tombstone.
+- **Statistically gated dual-layer self-improvement (RSI).** Implements self-evolution as a verifiable, sandbox-checked, rollback-safe closed-loop algorithm (not ad-hoc prompt edits): distills personal checklists and team routing rules from real trajectories (`16/32 → 32/32`, `7/7` controls, `30/30` held-out pairs, `-26.4%` calls), verified by 4-bucket replays, OBF sequential stopping, and OS-sandboxed negative guards before human **Try once**, **Adopt**, or **Take back / Withdraw**.
+- **Independent blind review & delivery-first workbench.** Separates authoring from review with sealed blind first-drafts, full-original SHA-256 verification (`409 stale_input`), and multi-revision anti-author-capture — paired with live Git diffs, a 14-format side-by-side Reader, read-only **Ask aside**, and live Codex & Antigravity quota checks.
+- **Honest live streaming & epistemic traceability.** Real-time host progress stays synchronized with seat counters and tears down instantly on disconnect; `keelbay_trace_resolve` separates chat self-reports from accepted work while verbatim `HandoffBrief`s auto-taint on memory revocation.
+- **Zero-framework native TS & zero-dep core.** No Electron, React, or native SQLite build (`@keelbay/core` has 0 runtime npm dependencies via built-in `node:sqlite`): reuses your existing browser with `160.8 MiB` daemon RSS at 100k messages, `400%` zoom, and `320px` mobile support.
 
 <details>
 <summary>Under the hood: protocols, guarantees &amp; architecture details</summary>
@@ -86,13 +86,13 @@ Your real workspace data stays strictly local in `~/.keelbay` (`KEELBAY_HOME`). 
 | Capability | Keelbay | Worktree UIs & Orchestrators (T3 Code, Orca, Multica) | Single-Agent CLI Tabs | Cloud Multi-Agent Platforms |
 | --- | :---: | :---: | :---: | :---: |
 | **Keep native Codex / Claude / Antigravity accounts locally** | **Yes (macOS + Linux)** | Yes (varies by host) | Yes | Cloud proxy / API keys |
-| **Managed Git Worktree isolation + `flock` `fd 3` leases + crash takeover** | **Built-in** | Worktrees built-in (no cross-host crash rebind) | Manual | Remote containers |
+| **Managed Git Worktree isolation + `flock`/OFD `fd 3` leases + crash takeover** | **Built-in** | Worktrees built-in (no cross-host crash rebind) | Manual | Remote containers |
 | **Independent blind review pinned to SHA-256 + anti-author-capture** | **Fail-closed (`409 stale_input`)** | Human diff / board review | None | Prompt/workflow-based |
 | **Governed local SQLite/MLX memory + redaction/FTS5 purge + polarity HMAC** | **Built-in (`5/10 → 9/10`)** | Session / board state (or static `SKILL.md`) | Per-session only | Vendor cloud storage |
 | **Evidence-gated self-improvement + OS-sandboxed `NegativeGuard`** | **4-bucket replay + OBF + Seatbelt/`bwrap`** | Out of scope | None | Manual / unverified prompts |
 | **Runtime architecture & memory footprint** | **0-framework TS · 0-dep core (`node:sqlite`) · `160.8 MiB` daemon RSS at 100k msgs** | React / Next.js / Electron / Tauri stacks | Terminal-only | Cloud-hosted |
 
-> **How Keelbay differs from T3 Code, Orca, and Multica:** T3 Code focuses on thread-level worktree/diff GUIs, Orca on desktop plus remote SSH/mobile scheduling, and Multica on shared team boards. **Keelbay focuses on what happens after two different CLIs write code**: cryptographic cross-host SHA-256 blind review with multi-revision anti-author-capture, live cross-host crash takeover on dirty worktrees, governed local SQLite/MLX memory (`5/10 → 9/10` formal accuracy, `-53.1%` tool calls on `N=10` paired evals) with polarity-aware forget, and OS-sandboxed Dual-Layer RSI inside a zero-framework TypeScript daemon (`160.8 MiB` daemon RSS at 100k messages, `190 ms` `SIGKILL` recovery).
+> **How Keelbay differs from T3 Code, Orca, and Multica:** T3 Code focuses on thread-level worktree/diff GUIs, Orca on desktop plus remote SSH/mobile scheduling, and Multica on shared team boards. **Keelbay goes beyond parallel worktree tabs to provide a persistent, self-improving multi-agent workspace**: persistent native multi-host sessions with live dirty-worktree crash takeover, governed cross-session local SQLite/MLX memory (`5/10 → 9/10` formal accuracy, `-53.1%` tool calls on `N=10` paired evals) with polarity-aware forget, OS-sandboxed Dual-Layer RSI (`16/32 → 32/32`, `30/30` held-out pairs), and delivery-grade SHA-256 blind review — all inside a zero-framework TypeScript daemon (`160.8 MiB` daemon RSS at 100k messages, `190 ms` `SIGKILL` recovery).
 
 ## Screenshots
 
