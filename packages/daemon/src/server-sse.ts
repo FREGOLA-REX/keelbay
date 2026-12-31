@@ -118,6 +118,7 @@ export function streamEvents(
   let closed = false;
   let congested = false;
   let catchupDone = false;
+  let initialSnapshotSent = false;
   let droppedFrames = 0;
   let congestionTimer: NodeJS.Timeout | undefined;
   const seenTurnRuns = new Set<string>();
@@ -353,9 +354,12 @@ export function streamEvents(
         return;
       }
     }
-    const dropped = droppedFrames;
-    droppedFrames = 0;
-    emitProgressSnapshot(dropped);
+    if (!initialSnapshotSent || droppedFrames > 0) {
+      initialSnapshotSent = true;
+      const dropped = droppedFrames;
+      droppedFrames = 0;
+      emitProgressSnapshot(dropped);
+    }
   };
 
   function onDrain() {

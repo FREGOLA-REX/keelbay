@@ -1150,6 +1150,10 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
         expect(disconnectedSlow).toBe(true);
         const heapDeltaMiB = (process.memoryUsage().heapUsed - heapBefore) / (1024 * 1024);
         expect(heapDeltaMiB).toBeLessThan(64);
+        // Guard against onDrain -> 65 KiB turn_progress_snapshot -> armBackpressure livelock storms:
+        // when droppedFrames === 0 after an initial or recovery snapshot, drain MUST converge immediately.
+        const healthySnapshots = healthy.frames.filter((f) => f.event === "turn_progress_snapshot").length;
+        expect(healthySnapshots).toBeLessThanOrEqual(95);
 
         // Resume slow socket so TCP FIN/RST completes cleanly.
         rawSlow.sock.resume();
@@ -1333,10 +1337,29 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
     });
 
     try {
-      // 1) Pause TCP reads and saturate the kernel send buffer (~2 MiB) with Lane 2 deltas so `congested === true`.
+      // 1) Pause TCP reads and genuinely saturate the OS kernel loopback send/recv buffer (~2.6-4 MiB across
+      //    macOS & Linux) by yielding between 60 KiB batches so chunks flush into the kernel until TCP backpressure
+      //    holds `congested === true` without relying on artificial drain loops.
       raw.sock.pause();
-      const bigChunk = "B".repeat(16 * 1024);
-      for (let i = 0; i < 128; i += 1) {
+      const bigChunk = "B".repeat(60 * 1024);
+      for (let batch = 0; batch < 48; batch += 1) {
+        for (let j = 0; j < 2; j += 1) {
+          runtime.turnProgress.ingest({
+            sessionId: "s_builder",
+            conversationId: "room_dev",
+            turnRunId: "run_saturate_bp",
+            attemptId: "att_saturate_bp",
+            bindingEpoch: 1,
+            deliveryConfirmed: true,
+            delta: { kind: "text_delta", text: bigChunk + `_${batch}_${j}` },
+            at: Date.now() + batch * 2 + j,
+          });
+          runtime.turnProgress.flush("run_saturate_bp");
+        }
+        await new Promise((r) => setTimeout(r, 4));
+      }
+      // Emit extra deltas once the kernel buffer is full so `droppedFrames > 0` is guaranteed while congested.
+      for (let i = 0; i < 8; i += 1) {
         runtime.turnProgress.ingest({
           sessionId: "s_builder",
           conversationId: "room_dev",
@@ -1344,13 +1367,12 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
           attemptId: "att_saturate_bp",
           bindingEpoch: 1,
           deliveryConfirmed: true,
-          delta: { kind: "text_delta", text: bigChunk },
-          at: Date.now() + i,
+          delta: { kind: "text_delta", text: `drop_marker_${i}` },
+          at: Date.now() + 200 + i,
         });
         runtime.turnProgress.flush("run_saturate_bp");
       }
-      // Give the event loop a tick so `res.write()` transitions the SSE connection into `congested = true`.
-      await new Promise((r) => setTimeout(r, 40));
+      await new Promise((r) => setTimeout(r, 20));
 
       // 2) While congested, ingest + complete BOTH:
       //    - `run_completed_leak` on `s_lead` (about to be revoked BEFORE drain!)
