@@ -2110,4 +2110,4 @@ it("comparisonGroup runs real Ind-only / Team-only / Joint siblings end-to-end o
   await call("asset_decide", { ...pinVer(jointRes.v.id), companion: pinVer(compId), action: "rollback", reason: "Joint atomic rollback" });
   expect(r.usable(r.version(jointRes.v.id)!)).toBe(true);
   expect(r.usable(r.version(compId)!)).toBe(true);
-}, 45_000);
+}, 90_000);

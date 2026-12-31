@@ -918,7 +918,7 @@ describe("Core Intelligence Kernel, Dual-Host Calibration, Sandbox Replay & Dual
     const resolved = await call("curator_resolve_issue", { kind: "platform_issue", id: issue.id, note: "Upgraded MCP timeout" });
     expect(resolved.resolvedAt).toBeTruthy();
     expect(resolved.note).toBe("Upgraded MCP timeout");
-  }, 20_000);
+  }, 60_000);
 
   it("nonRegressingPair keeps reconcile strict while treating zero-baseline-vote ('tie','B') pairs as non-regressing and still blocking ('A','tie')/('A','B')/('A','A')", async () => {
     const v = (winner: Vote["winner"]): Vote => ({ winner, basis: "reason", quote: "q" });

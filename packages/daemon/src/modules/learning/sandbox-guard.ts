@@ -85,8 +85,9 @@ const SEATBELT_BIN = "/usr/bin/sandbox-exec";
 /** POSIX `/bin/sh` & `/bin/dash` safe launcher setting kernel `RLIMIT_CPU` (`ulimit -t`) before `exec sandbox-exec`. */
 export const DARWIN_SANDBOX_SH =
   'cpu="$1"; prof="$2"; shift 2; ulimit -t "$cpu"; exec /usr/bin/sandbox-exec -p "$prof" -- "$@"';
-/** POSIX `/bin/sh` & `/bin/dash` safe launcher setting kernel `RLIMIT_CPU` (`ulimit -t`) before `exec bwrap`. */
-export const LINUX_SANDBOX_SH = 'cpu="$1"; shift; ulimit -t "$cpu"; exec bwrap "$@"';
+/** POSIX `/bin/sh` & `/bin/dash` safe launcher setting soft `RLIMIT_CPU` below hard (`cpu+1`) so Linux sends `SIGXCPU` (exit 152) before `SIGKILL`, then `exec bwrap`. */
+export const LINUX_SANDBOX_SH =
+  'cpu="$1"; shift; ulimit -H -t $((cpu + 1)) 2>/dev/null || true; ulimit -S -t "$cpu"; exec bwrap "$@"';
 
 const ALLOWED_GUARD_DEPS = new Set(["js:es2024"]);
 const FORBIDDEN_PROTO_KEYS = new Set(["__proto__", "constructor", "prototype"]);

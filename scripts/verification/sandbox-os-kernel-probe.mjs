@@ -73,11 +73,13 @@ function countPgidOrphans(pgid) {
   } catch (e) {
     signalAlive = e?.code !== "ESRCH";
   }
-  const ps = spawnSync("ps", ["-g", String(pgid), "-o", "pid="], { encoding: "utf8", timeout: 2000 });
+  const ps = spawnSync("ps", ["-eo", "pid=,pgid="], { encoding: "utf8", timeout: 2000 });
+  const targetPgid = String(pgid);
   const pids = (ps.stdout || "")
     .split(/\r?\n/)
-    .map((s) => s.trim())
-    .filter((s) => /^\d+$/.test(s));
+    .map((s) => s.trim().split(/\s+/))
+    .filter((cols) => cols.length >= 2 && /^\d+$/.test(cols[0]) && cols[1] === targetPgid)
+    .map((cols) => cols[0]);
   return Math.max(pids.length, signalAlive ? 1 : 0);
 }
 

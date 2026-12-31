@@ -611,7 +611,10 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
   });
 
   it("sheds only Lane 2 deltas under slow-consumer backpressure, preserves 100% of Lane 1 BusEvents, recovers via drain snapshot, and disconnects persistently stalled clients", async () => {
-    const { started, ownerKey } = await launch({ sseCongestionTimeoutMs: 1500 });
+    // Part A uses a generous congestion timeout so slow 2-vCPU CI runners never disconnect `slow`
+    // before `slow.res.resume()` completes the drain-recovery assertion; Part B launches its own
+    // short-timeout server below to assert persistent stall disconnection cleanly.
+    const { started, ownerKey } = await launch({ sseCongestionTimeoutMs: 15_000 });
     const { runtime, port } = started;
     const headers = { Authorization: `Bearer ${ownerKey}`, Host: `127.0.0.1:${port}` };
 
@@ -698,12 +701,19 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
     }
 
     // Part B: Persistently stalled consumer (> sseCongestionTimeoutMs) is proactively disconnected while healthy subscriber stays alive!
+    // Launch a dedicated short-timeout server so Part A and Part B timing budgets never couple.
+    const partB = await launch({ sseCongestionTimeoutMs: 1500 });
+    const bStarted = partB.started;
+    const bRuntime = bStarted.runtime;
+    const bPort = bStarted.port;
+    const bOwnerKey = partB.ownerKey;
+    const bHeaders = { Authorization: `Bearer ${bOwnerKey}`, Host: `127.0.0.1:${bPort}` };
     // Use a raw TCP socket paused at the OS read layer so Node's HTTP client parser cannot keep draining the kernel buffer.
     const rawStalled = await new Promise<{ sock: ReturnType<typeof createConnection>; closed: Promise<void> }>(
       (resolve, reject) => {
-        const sock = createConnection({ host: "127.0.0.1", port }, () => {
+        const sock = createConnection({ host: "127.0.0.1", port: bPort }, () => {
           sock.write(
-            `GET /api/events/stream?since=0 HTTP/1.1\r\nHost: 127.0.0.1:${port}\r\nAuthorization: Bearer ${ownerKey}\r\n\r\n`,
+            `GET /api/events/stream?since=0 HTTP/1.1\r\nHost: 127.0.0.1:${bPort}\r\nAuthorization: Bearer ${bOwnerKey}\r\n\r\n`,
           );
         });
         let seenHeader = "";
@@ -729,18 +739,18 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
         });
       },
     );
-    const healthy = await openSse(port, headers);
+    const healthy = await openSse(bPort, bHeaders);
     try {
       await waitFor(() => healthy.frames.find((f) => f.event === "turn_progress_snapshot"));
       const activeConns = () =>
         new Promise<number>((resolve, reject) =>
-          started.server.getConnections((err, count) => (err ? reject(err) : resolve(count))),
+          bStarted.server.getConnections((err, count) => (err ? reject(err) : resolve(count))),
         );
       expect(await activeConns()).toBeGreaterThanOrEqual(2);
 
-      // Saturate loopback kernel TCP buffers while rawStalled is paused, then let congestion timer (1500ms) drop it.
+      // Saturate loopback kernel TCP buffers (up to ~16 MiB on Linux) while rawStalled is paused, then let congestion timer (1500ms) drop it.
       const payload60k = "测".repeat(20_000);
-      const deadline = Date.now() + 8000;
+      const deadline = Date.now() + 12_000;
       let i = 0;
       let droppedByServer = false;
       while (Date.now() < deadline) {
@@ -748,8 +758,8 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
           droppedByServer = true;
           break;
         }
-        for (let b = 0; b < 32; b += 1) {
-          runtime.turnProgress.ingest({
+        for (let b = 0; b < 16; b += 1) {
+          bRuntime.turnProgress.ingest({
             sessionId: "s_lead",
             conversationId: "room_dev",
             turnRunId: "run_stall_1",
@@ -759,7 +769,7 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
             delta: { kind: "text_delta", text: payload60k + `_${i++}` },
             at: Date.now(),
           });
-          runtime.turnProgress.flush("run_stall_1");
+          bRuntime.turnProgress.flush("run_stall_1");
         }
         await new Promise((r) => setTimeout(r, 15));
       }
@@ -772,7 +782,7 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
       ]);
 
       // Healthy subscriber still receives subsequent events!
-      runtime.turnProgress.ingest({
+      bRuntime.turnProgress.ingest({
         sessionId: "s_lead",
         conversationId: "room_dev",
         turnRunId: "run_stall_1",
@@ -782,7 +792,7 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
         delta: { kind: "text_delta", text: "HEALTHY_STILL_ALIVE" },
         at: Date.now(),
       });
-      runtime.turnProgress.flush("run_stall_1");
+      bRuntime.turnProgress.flush("run_stall_1");
       await waitFor(() => healthy.frames.find((f) => f.data?.includes("HEALTHY_STILL_ALIVE")));
     } finally {
       rawStalled.sock.destroy();
@@ -1069,11 +1079,12 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
         const unsubTrack = fRuntime.bus.onEvent((ev) => emittedSeqs.push(ev.seq));
         let disconnectedSlow = false;
         try {
-          // 1) Fill macOS loopback TCP kernel send/recv buffer (~4 MiB) so the paused socket enters `congested = true`
-          //    (congestion timer is 60s, so ONLY Lane 1 writeBus backpressure limits can disconnect it!).
+          // 1) Fill loopback TCP kernel send/recv buffer (~4 MiB on macOS, ~10-16 MiB on Linux) so paused `rawSlow`
+          //    enters `congested = true` while yielding every 2 frames (120 KiB < 256 KiB) so `healthy` drains cleanly
+          //    and never trips `sseLane1MaxBufferBytes` on 2-vCPU CI runners.
           const pad60k = "测".repeat(20_000);
-          for (let batch = 0; batch < 6; batch += 1) {
-            for (let j = 0; j < 24; j += 1) {
+          for (let batch = 0; batch < 150; batch += 1) {
+            for (let j = 0; j < 2; j += 1) {
               fRuntime.turnProgress.ingest({
                 sessionId: "s_lead",
                 conversationId: "room_dev",
@@ -1086,8 +1097,10 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
               });
               fRuntime.turnProgress.flush("run_l1_fill");
             }
-            await new Promise((r) => setTimeout(r, 10));
+            await new Promise((r) => setTimeout(r, 4));
           }
+          // Let `healthy` finish draining its final 120 KiB batch before authoritative BusEvents arrive.
+          await new Promise((r) => setTimeout(r, 30));
           // Still connected prior to BusEvent flood (timer is 60s!).
           expect(await activeConns()).toBeGreaterThanOrEqual(2);
 

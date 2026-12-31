@@ -1928,7 +1928,10 @@ describe("RELEASE rev=5 — Codex H1 Blocking Closure (KEELBAY-P0-001..004 + Ste
       encoding: "utf8",
       timeout: 20_000,
     });
-    expect(run.status).toBe(0);
+    expect(
+      run.status,
+      `sandbox-os-kernel-probe failed (status=${run.status}, signal=${run.signal})\nstdout:\n${run.stdout}\nstderr:\n${run.stderr}`,
+    ).toBe(0);
     expect(existsSync(outJson)).toBe(true);
     const report = JSON.parse(readFileSync(outJson, "utf8"));
     expect(report.allPassed).toBe(true);
