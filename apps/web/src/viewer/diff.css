@@ -1,0 +1,136 @@
+.delta-bar,
+.delta-total,
+.delta-counts,
+.delta-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.delta-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 12px;
+  font-size: 0.8125rem;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+.delta-counts {
+  margin-left: auto;
+  font: 600 0.75rem var(--mono);
+}
+.delta-counts span:first-child { color: var(--good); }
+.delta-counts span:last-child { color: var(--danger); }
+.delta-nav {
+  gap: 4px;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.delta-bar select,
+.delta-bar button {
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 8px;
+  min-height: 2.25rem;
+  height: auto;
+}
+.delta-bar select { min-width: 140px; flex: 1 1 150px; padding: 0 10px; font: 0.8125rem var(--mono); }
+.delta-bar button { min-width: 2.25rem; width: auto; padding: 0 0.45rem; font: 1.25rem/1 var(--mono); }
+.delta-bar button:disabled { opacity: .4; }
+.delta-bar :focus-visible,
+.delta-file summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.delta-file { margin: 16px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
+.delta-file summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font: 0.8125rem/1.5 var(--mono);
+  overflow-wrap: anywhere;
+  padding: 12px;
+}
+.delta-file summary::before { content: "▸"; color: var(--muted); }
+.delta-file details[open] summary::before { content: "▾"; }
+.delta-file pre, .delta-code { font: 0.78125rem/1.65 var(--mono); tab-size: 4; }
+.delta-file pre,
+.delta-line code,
+.delta-range { white-space: pre-wrap; overflow-wrap: anywhere; }
+.delta-file pre { margin: 0; padding: 0 14px 12px; color: var(--muted); }
+.delta-range { background: var(--info-bg); color: var(--info); padding: 5px 14px; }
+.delta-line { display: grid; grid-template-columns: repeat(2, max(5ch, var(--line-width))) 3ch minmax(0, 1fr); padding: 1px 8px 1px 0; color: var(--ink); }
+.delta-line.add { background: var(--good-bg); }
+.delta-line.remove { background: var(--danger-bg); }
+.delta-line code { font: inherit; color: inherit; background: transparent; padding: 0; }
+.delta-num { text-align: right; user-select: none; overflow-wrap: anywhere; color: var(--muted); }
+.delta-sign { text-align: center; font-weight: 700; }
+.delta-line.add .delta-sign { color: var(--good); }
+.delta-line.remove .delta-sign { color: var(--danger); }
+.delta-line.delta-anchor {
+  outline: 2px solid var(--orange, #d87243);
+  outline-offset: -2px;
+  background: color-mix(in srgb, var(--orange-soft, #fdebd8) 65%, transparent);
+}
+.delta-code.is-virtualized {
+  position: relative;
+  overflow: hidden;
+}
+.delta-virtual-scroll {
+  max-height: clamp(280px, 56dvh, 620px);
+  overflow-y: auto;
+  overflow-x: auto;
+  overscroll-behavior: contain;
+  position: relative;
+}
+.delta-virtual-spacer {
+  position: relative;
+  min-width: max-content;
+}
+.delta-virtual-window {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  will-change: transform;
+}
+.delta-code.is-virtualized .delta-line,
+.delta-code.is-virtualized .delta-range {
+  min-height: 1.375rem;
+  line-height: 1.375rem;
+  padding-top: 0;
+  padding-bottom: 0;
+  white-space: pre;
+  overflow: hidden;
+}
+.delta-code.is-virtualized .delta-line code {
+  white-space: pre;
+  overflow-wrap: normal;
+}
+.delta-binary-notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  font-family: var(--sans);
+}
+.delta-binary-notice .viewer-note {
+  margin: 0;
+}
+@media (max-width: 680px) {
+  .delta-bar { padding: 8px 10px; flex-wrap: wrap; gap: 6px; }
+  .delta-total { width: 100%; }
+  .delta-file { margin: 8px 4px; }
+  .delta-code { font-size: 0.71875rem; }
+  .delta-line { grid-template-columns: repeat(2, max(4ch, var(--line-width))) 2.5ch minmax(0, 1fr); }
+  .delta-file summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 8px;
+    align-items: baseline;
+    font-size: 0.75rem;
+  }
+  .delta-file summary .delta-counts { grid-column: 2; }
+}

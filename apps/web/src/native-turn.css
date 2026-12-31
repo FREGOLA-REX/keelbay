@@ -1,0 +1,95 @@
+.delivery-list,
+.delivery-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  min-width: 0;
+}
+.delivery-actions .rcpt {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.turn-link {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent-text);
+  min-height: 26px;
+  padding: 3px 0;
+}
+.turn-link:hover {
+  text-decoration: underline;
+}
+.turn-dialog {
+  width: min(700px, 94vw);
+  max-height: min(88dvh, 860px);
+}
+.turn-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+.turn-heading,
+.turn-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  min-width: 0;
+}
+.turn-heading > div,
+.turn-footer > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.turn-heading form,
+.turn-footer button {
+  flex-shrink: 0;
+}
+#turnScope,
+.turn-footer {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}
+#turnScope {
+  margin: 8px 0 14px;
+}
+#turnEntries {
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-block: 1px solid var(--line);
+  min-height: 72px;
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+}
+.turn-dialog .native-event header {
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.turn-dialog .native-event + .native-event {
+  margin-top: 16px;
+}
+.turn-footer {
+  padding-top: 14px;
+}
+#turnState:not(:empty) {
+  display: block;
+  color: var(--ink);
+}
+#turnCoverage.gap {
+  color: var(--accent-text);
+}
+@media (max-width: 560px), (max-height: 480px) {
+  .dialog.turn-dialog {
+    width: calc(100vw - 20px);
+    max-width: none;
+    max-height: calc(100dvh - 20px);
+    padding: 16px;
+  }
+  .turn-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

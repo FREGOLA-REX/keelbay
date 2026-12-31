@@ -1,0 +1,313 @@
+/* ── command palette ─────────────────────────────────────────────────── */
+
+.palette {
+  width: min(560px, 92vw);
+  padding: 0;
+  margin-top: 14vh;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  box-shadow:
+    0 30px 90px #14201d40,
+    0 2px 0 #fff inset;
+  overflow: hidden;
+}
+.palette[open] {
+  animation: palette-in 0.22s var(--ease-spring);
+}
+.palette::backdrop {
+  background: var(--scrim);
+  backdrop-filter: blur(3px);
+}
+@keyframes palette-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+.palette-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.palette-glyph {
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--solid);
+  color: var(--on-solid);
+  font-size: 0.875rem;
+}
+.palette-input input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 0.9375rem;
+  color: var(--ink);
+}
+.palette kbd {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--card-strong);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+}
+.palette-list {
+  max-height: 46vh;
+  overflow: auto;
+  padding: 6px;
+}
+.palette-group {
+  padding: 10px 10px 4px;
+  font-family: var(--sans);
+  font-size: 0.6875rem;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.palette-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.palette-list button small {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 55%;
+}
+.palette-list button b {
+  font-weight: 500;
+}
+.palette-list button.active {
+  background: var(--solid);
+  color: var(--on-solid);
+}
+
+.palette-list button.active .palette-item-glyph {
+  background: #3b5547;
+  color: #f4dcc5;
+}
+.palette-item-glyph {
+  min-width: 1.375rem;
+  min-height: 1.375rem;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--card-strong);
+  color: var(--ink-2);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+.palette-empty {
+  padding: 22px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+.palette footer {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 9px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: var(--card);
+}
+.palette footer kbd {
+  margin-right: 2px;
+}
+
+.palette-input:focus-within {
+  box-shadow: inset 0 -2px var(--line-strong);
+}
+#paletteFiles:not([hidden]),
+.find-paging,
+#fileFilters:not([hidden]),
+#fileFilters label:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+#paletteFiles,
+.find-paging button,
+#fileFeedback button {
+  border-radius: 7px;
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 0.8125rem;
+  background: var(--card-strong);
+  color: var(--ink-2);
+}
+#paletteFiles[aria-pressed="true"] {
+  color: var(--on-solid);
+  background: var(--solid);
+}
+#fileFilters:not([hidden]) {
+  padding: 8px 14px;
+  gap: 12px;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.8125rem;
+}
+#fileField,
+#fileRoom {
+  min-width: 0;
+  max-width: 55%;
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 7px;
+  text-overflow: ellipsis;
+}
+#fileField {
+  flex-shrink: 0;
+}
+#fileFilters label:not([hidden]) {
+  white-space: nowrap;
+  cursor: pointer;
+}
+.find-paging {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+.find-paging button {
+  min-width: 32px;
+  font-size: 1.1875rem;
+}
+.find-paging button:disabled {
+  color: var(--muted);
+  background: transparent;
+  cursor: default;
+}
+#fileFeedback {
+  text-wrap: balance;
+  font-size: 0.8125rem;
+  padding: 10px 16px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.palette-list:empty {
+  padding: 0;
+}
+#fileFilters:not([hidden]) ~ .palette-list button {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 3px 10px;
+  padding: 9px 10px;
+}
+#fileFilters:not([hidden]) ~ .palette-list b {
+  overflow-wrap: anywhere;
+}
+#fileFilters:not([hidden]) ~ .palette-list .palette-item-glyph {
+  grid-row: span 2;
+  min-width: 2.25rem;
+  width: auto;
+  padding: 0 0.3125rem;
+  min-height: 2rem;
+  height: auto;
+}
+#fileFilters:not([hidden]) ~ .palette-list small {
+  margin-left: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.palette-list button.active small {
+  color: var(--on-solid);
+}
+.palette-passage {
+  grid-column: 2;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+.palette[open]:has(#fileFilters:not([hidden])) {
+  display: flex;
+  flex-direction: column;
+  max-height: 82dvh;
+}
+@media (max-width: 550px) {
+  .palette-input {
+    gap: 7px;
+    padding: 10px;
+  }
+  .palette-input kbd,
+  .palette footer .command-help:nth-child(n + 3),
+  #fileFilters:not([hidden]) ~ footer span:first-child {
+    display: none;
+  }
+  .palette footer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  #fileFilters:not([hidden]) {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+  #fileRoom {
+    flex: 1 1 42%;
+    max-width: 100%;
+  }
+}
+@media (max-height: 600px) {
+  .palette[open],
+  .palette[open]:has(#fileFilters:not([hidden])) {
+    margin: auto;
+    max-height: 96dvh;
+    overflow: auto;
+  }
+}
+
+#fileFilters[hidden] ~ footer .file-help,
+#fileFilters:not([hidden]) ~ footer .command-help {
+  display: none;
+}
+#fileOrigin {
+  margin-left: auto;
+  font-size: 0.8125rem;
+  min-height: 30px;
+  color: var(--ink);
+  background: var(--card-strong);
+  border-radius: 7px;
+  padding: 5px 9px;
+}
+#fileOrigin:disabled {
+  display: none;
+}
+#fileFeedback:has(button) {
+  display: grid;
+  gap: 10px;
+  line-height: 1.6;
+}
+#fileFeedback button {
+  justify-self: start;
+  margin: 0;
+}
+#fileFilters:not([hidden]) ~ footer:has(#fileOrigin:disabled) {
+  display: none;
+}

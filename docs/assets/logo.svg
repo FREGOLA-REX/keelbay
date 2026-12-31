@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128" role="img" aria-label="Keelbay logo">
+  <rect width="64" height="64" rx="16" fill="#272e31"/>
+  <path d="M13 18a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v17.5a2 2 0 0 1-.82 1.62L16.2 43.3A2 2 0 0 1 13 41.68V18Z" fill="#f7efe6"/>
+  <path d="M51 18a3 3 0 0 0-3-3h-9a2 2 0 0 0-2 2v17.5a2 2 0 0 0 .82 1.62l9.98 7.18A2 2 0 0 0 51 41.68V18Z" fill="#f7efe6" opacity="0.88"/>
+  <path d="M32 13 41 24.5 32 52 23 24.5 32 13Z" fill="#d87243"/>
+  <path d="M15.5 47.5 32 55l16.5-7.5" fill="none" stroke="#d87243" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

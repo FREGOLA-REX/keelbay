@@ -1,0 +1,22 @@
+{
+  "name": "@keelbay/adapters",
+  "version": "1.1.1",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@keelbay/core": "1.1.1",
+    "fs-native-extensions": "1.5.5"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "scripts": {
+    "test": "vitest run"
+  }
+}

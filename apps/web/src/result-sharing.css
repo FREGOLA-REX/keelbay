@@ -1,0 +1,53 @@
+.result-share, .result-access {
+  margin-block: 18px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+}
+.result-share p, .result-access p, .share-confirm p {
+  font-size: 0.875rem;
+  margin: 6px 0 12px;
+}
+.result-share .share-excerpt {
+  white-space: pre-wrap;
+  max-height: 9rem;
+  overflow: auto;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--panel);
+  font-size: 0.8125rem;
+}
+.result-share label, .result-access small { overflow-wrap: anywhere; }
+.result-share [data-readers] label {
+  padding: 6px 0;
+  margin: 0;
+}
+.result-share fieldset { margin: 12px 0; padding: 10px 12px; }
+.result-share input[type=checkbox] { vertical-align: middle; }
+.result-share .button, .result-access .button { margin-top: 9px; }
+.share-confirm {
+  margin-top: 12px;
+  padding: 12px;
+  border-left: 3px solid var(--orange);
+  background: var(--orange-soft);
+  border-radius: 5px;
+}
+
+.result-options { margin-block: 16px; }
+.result-options > summary { cursor: pointer; font-weight: 600; }
+.result-share .share-confirm { padding: 0; background: none; border: 0; margin: 0; }
+.result-share .share-confirm .share-excerpt { margin: 16px 0; }
+.result-share .share-confirm .work-row { margin-bottom: 0; }
+
+.result-share [data-selection] {
+  overflow-wrap: anywhere;
+  margin-block: 12px;
+}
+.result-share [data-selection] > small {
+  display: block;
+  margin-bottom: 6px;
+}
+.result-share [data-selection] .work-file-actions button {
+  margin-top: 0;
+}

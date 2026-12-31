@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+*.tsbuildinfo
+
+# local runtime data (Keelbay keeps these under ~/.keelbay, never in the repo)
+.keelbay/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# secrets / local config
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# logs
+*.log
+npm-debug.log*

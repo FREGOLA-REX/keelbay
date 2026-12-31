@@ -1,0 +1,15 @@
+#audienceChange:not([hidden]) {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  margin:8px 12px 0;
+  padding:8px 10px;
+  background:var(--warning-bg);
+  color:var(--warning);
+  border-radius:12px;
+  font-size:0.8125rem;
+}
+#audienceChange span { flex:1 1 180px; overflow-wrap:anywhere; max-height:18dvh; overflow-y:auto; }
+#queryDescription { overflow-wrap:anywhere; max-height:25dvh; overflow-y:auto; }
+#chatContext { overflow-wrap:anywhere; }

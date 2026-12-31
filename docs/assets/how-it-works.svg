@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 488" width="960" height="488" role="img" aria-label="How Keelbay works: local coding agents connect through the local daemon with isolated Git worktrees, SHA-256 blind review, and governed memory to the zero-framework workbench">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf7f1"/>
+      <stop offset="100%" stop-color="#f3ece2"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#272e31"/>
+      <stop offset="100%" stop-color="#1e2427"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#272e31" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowTerracotta" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d87243"/>
+    </marker>
+    <marker id="arrowCharcoal" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#5c666b"/>
+    </marker>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer Editorial Canvas -->
+  <rect x="1" y="1" width="958" height="486" rx="20" fill="url(#bgGrad)" stroke="#e4dacb" stroke-width="1.5"/>
+
+  <!-- Top Header Bar -->
+  <text x="32" y="34" class="f-sans" font-size="12" font-weight="700" fill="#a25530" letter-spacing="1.2">HOW KEELBAY WORKS · 100% LOCAL ON 127.0.0.1</text>
+  <rect x="720" y="16" width="208" height="24" rx="12" fill="#e8efe9" stroke="#bfd6c5" stroke-width="1"/>
+  <circle cx="736" cy="28" r="4" fill="#3b7d5e"/>
+  <text x="748" y="32" class="f-sans" font-size="11.5" font-weight="600" fill="#2c5e47">Zero cloud proxy or telemetry</text>
+
+  <!-- ROW 1: Local Coding Agents -->
+  <g filter="url(#cardShadow)">
+    <rect x="32" y="54" width="276" height="74" rx="14" fill="#ffffff" stroke="#e4dacb" stroke-width="1.2"/>
+    <rect x="48" y="72" width="38" height="38" rx="10" fill="#272e31"/>
+    <text x="67" y="96" text-anchor="middle" class="f-mono" font-size="15" font-weight="700" fill="#f7efe6">C›</text>
+    <text x="98" y="87" class="f-sans" font-size="15" font-weight="700" fill="#22282b">Codex CLI</text>
+    <text x="98" y="106" class="f-sans" font-size="12" fill="#687075">Author · native account &amp; sandbox</text>
+  </g>
+
+  <g filter="url(#cardShadow)">
+    <rect x="342" y="54" width="276" height="74" rx="14" fill="#ffffff" stroke="#e4dacb" stroke-width="1.2"/>
+    <rect x="358" y="72" width="38" height="38" rx="10" fill="#d87243"/>
+    <text x="377" y="97" text-anchor="middle" class="f-sans" font-size="18" font-weight="700" fill="#fffaf4">✳</text>
+    <text x="408" y="87" class="f-sans" font-size="15" font-weight="700" fill="#22282b">Claude Code</text>
+    <text x="408" y="106" class="f-sans" font-size="12" fill="#687075">Independent blind reviewer</text>
+  </g>
+
+  <g filter="url(#cardShadow)">
+    <rect x="652" y="54" width="276" height="74" rx="14" fill="#ffffff" stroke="#e4dacb" stroke-width="1.2"/>
+    <rect x="668" y="72" width="38" height="38" rx="10" fill="#3a4449"/>
+    <text x="687" y="96" text-anchor="middle" class="f-sans" font-size="15" font-weight="700" fill="#f7efe6">A</text>
+    <text x="718" y="87" class="f-sans" font-size="15" font-weight="700" fill="#22282b">Antigravity</text>
+    <text x="718" y="106" class="f-sans" font-size="12" fill="#687075">Verifier &amp; cross-session handoff</text>
+  </g>
+
+  <!-- Connector Arrows: Agents <-> Local Daemon -->
+  <line x1="170" y1="128" x2="170" y2="174" stroke="#d87243" stroke-width="2" marker-end="url(#arrowTerracotta)"/>
+  <line x1="480" y1="128" x2="480" y2="174" stroke="#d87243" stroke-width="2" marker-end="url(#arrowTerracotta)"/>
+  <line x1="790" y1="128" x2="790" y2="174" stroke="#d87243" stroke-width="2" marker-end="url(#arrowTerracotta)"/>
+  <rect x="318" y="138" width="324" height="22" rx="11" fill="#f7efe6" stroke="#e1c3b0" stroke-width="1"/>
+  <text x="480" y="153" text-anchor="middle" class="f-sans" font-size="11.5" font-weight="600" fill="#9a4b25">Scoped per-turn MCP tools + Native host adapters</text>
+
+  <!-- ROW 2: Local Keelbay Daemon Core -->
+  <g filter="url(#cardShadow)">
+    <rect x="32" y="180" width="896" height="176" rx="18" fill="url(#coreGrad)" stroke="#384348" stroke-width="1.2"/>
+  </g>
+  <text x="54" y="207" class="f-sans" font-size="14" font-weight="700" fill="#fffaf4">Local Keelbay Daemon</text>
+  <text x="216" y="207" class="f-mono" font-size="11" fill="#9fa9ae">127.0.0.1 · SQLite WAL · Fail-closed permissions</text>
+  <rect x="548" y="191" width="360" height="22" rx="11" fill="#30393d" stroke="#48565d" stroke-width="1"/>
+  <text x="728" y="206" text-anchor="middle" class="f-sans" font-size="10.5" font-weight="600" fill="#e6b672">Task → Worktree → Blind Review → Rework ↺ / Accept ✓ → RSI</text>
+
+  <!-- Core Pillar 1: Isolated Git Worktrees -->
+  <rect x="52" y="226" width="272" height="112" rx="12" fill="#30393d" stroke="#455157" stroke-width="1"/>
+  <rect x="66" y="240" width="8" height="20" rx="4" fill="#d87243"/>
+  <text x="84" y="255" class="f-sans" font-size="14" font-weight="700" fill="#fffaf4">1. Isolated Git Worktrees</text>
+  <text x="66" y="278" class="f-sans" font-size="12" fill="#cfd6d9">• Dedicated branch &amp; folder per step</text>
+  <text x="66" y="297" class="f-sans" font-size="12" fill="#cfd6d9">• Parallel edits with zero branch clobber</text>
+  <text x="66" y="316" class="f-sans" font-size="12" fill="#cfd6d9">• Dirty-tree &amp; symlink safety guards</text>
+
+  <!-- Horizontal Flow Arrow 1 -> 2 -->
+  <line x1="324" y1="282" x2="342" y2="282" stroke="#d87243" stroke-width="2" marker-end="url(#arrowTerracotta)"/>
+
+  <!-- Core Pillar 2: Exact-Byte Blind Review -->
+  <rect x="344" y="226" width="272" height="112" rx="12" fill="#30393d" stroke="#455157" stroke-width="1"/>
+  <rect x="358" y="240" width="8" height="20" rx="4" fill="#59a684"/>
+  <text x="376" y="255" class="f-sans" font-size="14" font-weight="700" fill="#fffaf4">2. SHA-256 Blind Review</text>
+  <text x="358" y="278" class="f-sans" font-size="12" fill="#cfd6d9">• Reviewer reads full originals blind</text>
+  <text x="358" y="297" class="f-sans" font-size="12" fill="#cfd6d9">• Pins exact version hash — rejects drift</text>
+  <text x="358" y="316" class="f-sans" font-size="12" fill="#cfd6d9">• Rework loop or accept + Audit Markdown</text>
+
+  <!-- Horizontal Flow Arrow 2 -> 3 -->
+  <line x1="616" y1="282" x2="634" y2="282" stroke="#d87243" stroke-width="2" marker-end="url(#arrowTerracotta)"/>
+
+  <!-- Core Pillar 3: Governed Memory & Dual-Layer RSI -->
+  <rect x="636" y="226" width="272" height="112" rx="12" fill="#30393d" stroke="#455157" stroke-width="1"/>
+  <rect x="650" y="240" width="8" height="20" rx="4" fill="#e6a95c"/>
+  <text x="668" y="255" class="f-sans" font-size="14" font-weight="700" fill="#fffaf4">3. Memory &amp; Gated RSI</text>
+  <text x="650" y="278" class="f-sans" font-size="12" fill="#cfd6d9">• SQLite FTS5 + optional local MLX</text>
+  <text x="650" y="297" class="f-sans" font-size="12" fill="#cfd6d9">• One-click forget (zero plaintext left)</text>
+  <text x="650" y="316" class="f-sans" font-size="12" fill="#cfd6d9">• Replay-gated Adopt / Withdraw rules</text>
+
+  <!-- Connector Arrows: Daemon -> Browser Workbench -->
+  <line x1="480" y1="356" x2="480" y2="394" stroke="#5c666b" stroke-width="2" marker-end="url(#arrowCharcoal)"/>
+  <rect x="266" y="362" width="428" height="22" rx="11" fill="#ffffff" stroke="#d8cec0" stroke-width="1"/>
+  <text x="480" y="377" text-anchor="middle" class="f-sans" font-size="11.5" font-weight="600" fill="#465055">Incremental snapshots (-95.9% payload) + Live SSE streaming</text>
+
+  <!-- ROW 3: Zero-Framework Native TS Workbench -->
+  <g filter="url(#cardShadow)">
+    <rect x="32" y="400" width="896" height="68" rx="14" fill="#ffffff" stroke="#e4dacb" stroke-width="1.2"/>
+  </g>
+  <text x="54" y="427" class="f-sans" font-size="14" font-weight="700" fill="#22282b">Zero-Framework Native TypeScript Workbench</text>
+  <text x="54" y="449" class="f-sans" font-size="12" fill="#687075">No nested modals · 400% zoom · ~161 MiB at 100k msgs</text>
+
+  <!-- Workbench Surface Pills -->
+  <g class="f-sans" font-size="11.5" font-weight="600">
+    <rect x="462" y="416" width="106" height="32" rx="9" fill="#fdf1ea" stroke="#ecc7b3"/>
+    <text x="515" y="436" text-anchor="middle" fill="#a24d24">Delivery &amp; Diff</text>
+
+    <rect x="578" y="416" width="76" height="32" rx="9" fill="#f4efe8" stroke="#dfd5c7"/>
+    <text x="616" y="436" text-anchor="middle" fill="#323a3e">Reader</text>
+
+    <rect x="664" y="416" width="86" height="32" rx="9" fill="#eef6f2" stroke="#c5dfd2"/>
+    <text x="707" y="436" text-anchor="middle" fill="#2a6149">Ask Aside</text>
+
+    <rect x="760" y="416" width="148" height="32" rx="9" fill="#f4efe8" stroke="#dfd5c7"/>
+    <text x="834" y="436" text-anchor="middle" fill="#323a3e">Room · Flow · Learning</text>
+  </g>
+</svg>

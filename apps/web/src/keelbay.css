@@ -1,0 +1,1031 @@
+/* Extensions on top of the prototype design system (prototype.css). */
+
+/* connection */
+.local-dot {
+  position: relative;
+  transition: background 0.3s ease;
+}
+/* The breathing ring is a scaled pseudo-element: transform and opacity composite, a box-shadow would repaint. */
+.local-dot:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: dot-breathe 2.8s ease-out infinite;
+  will-change: transform, opacity;
+}
+.local-dot.syncing,
+.live-dot.syncing {
+  background: #d1a25f;
+}
+.local-dot.offline,
+.live-dot.offline {
+  background: #b98676;
+}
+.local-dot.syncing:after,
+.local-dot.offline:after,
+.live-dot.syncing:after,
+.live-dot.offline:after {
+  animation: none;
+  opacity: 0;
+}
+@keyframes dot-breathe {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70%,
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+.live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.live-tag.syncing {
+  color: var(--warning, #d1a25f);
+}
+.live-tag.offline {
+  color: var(--muted);
+}
+
+/* view transitions */
+.room-view:not([hidden]),
+.chat-view:not([hidden]),
+.flow-view:not([hidden]) {
+  animation: view-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.inspector.enter > * {
+  animation: inspector-in 0.28s ease both;
+}
+@keyframes inspector-in {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+}
+
+/* office: entrance + receive effects */
+.office-door {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 74px;
+  height: 22px;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(180deg, var(--panel), var(--card));
+  box-shadow: 0 -2px 10px #6b5a4410;
+  display: grid;
+  place-items: center;
+}
+.office-door > span {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.office.drag-over .office-floor {
+  box-shadow:
+    0 0 0 2px #8fb5a3,
+    0 20px 30px #52634a10;
+}
+.workstation:hover .desk,
+.workstation:hover .monitor {
+  translate: 0 -2px;
+}
+.desk,
+.monitor {
+  transition:
+    translate 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.workstation.receiving .monitor {
+  background: #3b5a55;
+  box-shadow:
+    2px 4px 0 #b8c1b9,
+    0 0 0 3px #e7b48e55,
+    0 0 26px #e2a77066;
+}
+.workstation.receiving .screen-lines {
+  background: repeating-linear-gradient(0deg, #f0c9a2 0 2px, transparent 2px 5px);
+  opacity: 1;
+  animation: screen-work 0.6s ease-in-out infinite;
+}
+.workstation.receiving .agent-figure {
+  animation: agent-perk 0.7s ease;
+}
+.workstation.receiving .desk:after {
+  box-shadow: 0 0 0 0 transparent;
+}
+.delivered-tag {
+  position: absolute;
+  left: 97px;
+  top: 12px;
+  transform: translateY(6px);
+  font-size: 0.6875rem;
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--orange-soft);
+  border: 1px solid var(--outgoing-stroke);
+  border-radius: 10px;
+  padding: 2px 7px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  white-space: nowrap;
+  z-index: 3;
+}
+.workstation.receiving .delivered-tag {
+  opacity: 1;
+  transform: none;
+}
+@keyframes agent-perk {
+  40% {
+    transform: translateY(-5px);
+  }
+}
+.workstation.offline,
+.workstation.unknown {
+  opacity: 0.62;
+}
+.workstation.offline .screen-lines,
+.workstation.unknown .screen-lines {
+  opacity: 0.1;
+}
+.session-dot.dormant {
+  background: #b8c2b5;
+}
+.session-dot.disabled,
+.session-dot.unknown {
+  background: #c8c9c2;
+}
+.legend-dot.packet {
+  background: #dfa178;
+  box-shadow: 0 0 5px #d79c60;
+}
+.room-summary .over b {
+  color: var(--accent-text);
+}
+.budget-bar.over > i {
+  background: #d38a5f;
+}
+
+/* read receipts: delivered ≠ read */
+.unread-dot {
+  position: absolute;
+  right: 22px;
+  top: 28px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d87243;
+  box-shadow: 0 0 0 3px #d8724333;
+  z-index: 3;
+}
+/* the pulse is a ring scaled on the compositor; animating box-shadow repaints every frame */
+.unread-dot::after,
+.rcpt.waiting i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: inherit;
+  animation: unread-pulse 2s ease-out infinite;
+}
+@keyframes unread-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  70%,
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.unread-tag {
+  color: var(--accent-text);
+  margin-left: 4px;
+}
+.read-tag {
+  position: absolute;
+  left: 97px;
+  top: 12px;
+  transform: translateY(6px);
+  font-size: 0.6875rem;
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--good);
+  background: var(--good-bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 2px 7px;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  white-space: nowrap;
+  z-index: 3;
+}
+.workstation.just-read .read-tag {
+  opacity: 1;
+  transform: none;
+}
+/* both tags share one slot; "read" is the later fact, so it replaces "delivered" */
+.workstation.receiving.just-read .delivered-tag {
+  opacity: 0;
+}
+/* tags sit beside the monitor, clear of the label, on the side the top-row bubble does not use */
+.workstation.row-top.col-left .delivered-tag,
+.workstation.row-top.col-left .read-tag {
+  left: auto;
+  right: 97px;
+}
+.workstation.just-read .monitor {
+  box-shadow:
+    2px 4px 0 #b8c1b9,
+    0 0 0 3px #9fd0b655,
+    0 0 24px #7fc2a066;
+}
+.proof-steps {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0 2px;
+}
+.proof-steps span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.6875rem;
+  font-family: var(--sans);
+  padding: 3px 7px;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--muted);
+}
+.proof-steps span i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #cfd4c9;
+}
+.proof-steps span.on {
+  background: var(--good-bg);
+  color: var(--good);
+}
+.proof-steps span.on i {
+  background: #4f9a7a;
+}
+.proof-state.read {
+  background: var(--good-bg);
+  color: var(--good);
+}
+
+/* speech bubbles: who just spoke */
+/* clamp the text, not the bubble, so the tail drawn outside the bubble is not clipped */
+.speech-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
+.speech {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 44px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 200px;
+  padding: 7px 11px;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 26px #6b5a4422;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  font-style: normal;
+  color: var(--ink);
+  text-align: left;
+  white-space: normal;
+  pointer-events: none;
+  z-index: 5;
+}
+.speech.pop {
+  animation: speech-pop 0.36s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+/* `scale`, not `transform`, so it composes with each placement's own transform */
+.workstation .speech.leaving,
+.office-door .speech.leaving {
+  animation: speech-leave 0.42s ease-in forwards;
+}
+@keyframes speech-leave {
+  to {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+.speech:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 8px;
+  height: 8px;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transform: translateX(-50%) rotate(45deg);
+}
+/* the user's bubble opens sideways from the door; `.flip` sends it left when that covers fewer stations */
+.office-door .speech {
+  left: calc(100% + 16px);
+  bottom: 2px;
+  max-width: 220px;
+  transform: none;
+  background: var(--solid);
+  border-color: var(--solid);
+  color: var(--on-solid);
+}
+.office-door .speech.pop {
+  animation: speech-side 0.36s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+.office-door .speech:after {
+  left: -5px;
+  bottom: 8px;
+  transform: rotate(135deg);
+  background: var(--solid);
+  border-color: var(--solid);
+}
+.office-door .speech.flip {
+  left: auto;
+  right: calc(100% + 16px);
+}
+.office-door .speech.flip:after {
+  left: auto;
+  right: -5px;
+  transform: rotate(-45deg);
+}
+.office-door {
+  z-index: 4;
+}
+.office-door.speaking {
+  background: linear-gradient(180deg, var(--orange-soft), var(--outgoing-stroke));
+}
+@keyframes speech-pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.92);
+  }
+}
+.workstation.speaking:has(.speech.pop) .agent-figure {
+  animation: agent-talk 0.5s ease-in-out 3;
+}
+@keyframes agent-talk {
+  50% {
+    transform: translateY(-2px) rotate(2deg);
+  }
+}
+
+/* graph receive pulse */
+.graph-node.receiving .orb {
+  box-shadow:
+    0 0 0 4px #dfa17833,
+    0 0 22px #dfa17877;
+  transition: box-shadow 0.3s ease;
+}
+
+/* activity freshness */
+.activity-row.fresh,
+.flow-event.fresh {
+  animation: row-flash 1.6s ease;
+}
+@keyframes row-flash {
+  from {
+    background: var(--card-strong);
+  }
+}
+.message.fresh {
+  animation: message-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes message-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* board items are interactive */
+button.board-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  border-radius: 0;
+}
+button.board-item:hover b {
+  color: var(--accent-text);
+}
+
+/* delivery proof */
+.proof-card {
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 8px 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.proof-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.875rem;
+}
+.proof-head b {
+  font-weight: 600;
+}
+.proof-state {
+  font-size: 0.75rem;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--good-bg);
+  color: var(--good);
+}
+.proof-state.queued,
+.proof-state.held,
+.proof-state.dispatching,
+.proof-state.uncertain {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+.proof-state.failed,
+.proof-state.cancelled {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.proof-sentence {
+  margin: 8px 0 2px;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.proof-card .wide-button {
+  margin-top: 10px;
+  background: var(--card);
+  border-color: transparent;
+}
+.proof-card .tech-details {
+  margin-top: 10px;
+}
+
+/* query snapshot meta */
+.query-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.query-meta span {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  padding: 3px 7px;
+  border-radius: 10px;
+  background: var(--card-strong);
+  color: var(--ink-2);
+}
+.query-meta span.layer {
+  background: var(--card-strong);
+  color: var(--good);
+}
+.query-meta span.warn {
+  background: var(--orange-soft);
+  color: var(--accent-text);
+}
+
+/* mention menu */
+.mention-menu {
+  position: absolute;
+  left: 18px;
+  bottom: calc(100% - 38px);
+  min-width: 260px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  box-shadow: 0 14px 34px #2a352a1f;
+  padding: 5px;
+  z-index: 10;
+  animation: view-in 0.16s ease;
+}
+.mention-menu button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  text-align: left;
+  padding: 7px 8px;
+  border-radius: 6px;
+}
+.mention-menu button.active,
+.mention-menu button:hover {
+  background: var(--card);
+}
+.mention-menu .avatar {
+  min-width: 1.375rem;
+  min-height: 1.375rem;
+  width: auto;
+  height: auto;
+  font-size: 0.75rem;
+}
+.mention-menu b {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.mention-menu small {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* offline overlay */
+.app-shell[inert] { visibility:hidden; }
+.offline-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--paper) 95%, transparent);
+  backdrop-filter: blur(6px);
+  animation: view-in 0.3s ease;
+}
+.offline-card {
+  width: min(380px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 24px 60px #2a35291a;
+  text-align: center;
+}
+.offline-card .brand-mark {
+  margin: 0 auto 12px;
+}
+.offline-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+.offline-card p {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin: 6px 0;
+}
+.pair-command, .offline-card .pair-show {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pair-command {
+  justify-content: space-between;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding: 8px 12px;
+  margin: 12px 0;
+}
+.pair-command code { font-family: var(--mono); font-size: 0.875rem; }
+.offline-card .pair-show { margin: 6px 0; font-size: 0.8125rem; }
+#connectOwner #showOwnerCode { width: auto; height: auto; margin: 0; }
+.offline-detail {
+  font-family: var(--sans);
+  font-size: 0.8125rem !important;
+}
+
+/* toast tone */
+.toast.error {
+  background: var(--danger);
+}
+
+/* room naming */
+.inspector-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+.inspector-title-row .inspector-title {
+  flex: 1 1 10rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.rename-room {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.rename-room:hover {
+  color: var(--ink);
+}
+#viewTitle {
+  cursor: text;
+}
+
+/* dragging a member out: the sidebar is where it goes, another room is where it moves */
+.room-nav.drag-over {
+  background: var(--good-bg);
+  box-shadow: inset 0 0 0 1.5px #8fb5a3;
+}
+.dragging-member .sidebar {
+  position: relative;
+}
+.dragging-member .sidebar:after {
+  content: "Drop here to take it out of this room";
+  position: absolute;
+  inset: auto 12px 64px;
+  padding: 18px 12px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 16px;
+  background: var(--orange-soft);
+  color: var(--accent-text);
+  font-size: 0.75rem;
+  text-align: center;
+  pointer-events: none;
+  animation: view-in 0.2s ease;
+}
+.dragging-member .sidebar.drag-over:after {
+  border-color: #d87243;
+  background: var(--orange-soft);
+}
+.dragging-member .room-nav:not(.active) {
+  box-shadow: inset 0 0 0 1px #c7dccf;
+}
+.workstation[draggable="true"] {
+  cursor: grab;
+}
+.workstation[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+/* Narrow screens: drawer chrome. Base hidden; ≤900px shows toggle (must live here so it wins over cascade). */
+.nav-toggle,
+.nav-close,
+.nav-scrim {
+  display: none;
+}
+.nav-toggle,
+.nav-close {
+  align-items: center;
+  justify-content: center;
+  min-width: 2.125rem;
+  min-height: 2.125rem;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+}
+.nav-close {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+@media (max-width: 900px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+  .nav-close {
+    display: inline-flex;
+  }
+}
+
+.demo-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--orange-soft);
+  color: var(--warning);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+.session-row.is-demo .session-name {
+  opacity: 0.92;
+}
+.demo-sessions {
+  margin: 10px 4px 16px;
+  border-top: 1px dashed var(--line);
+  padding-top: 8px;
+}
+.demo-sessions > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding: 4px 6px;
+}
+.demo-sessions > summary::-webkit-details-marker {
+  display: none;
+}
+.demo-sessions > summary small {
+  margin-left: auto;
+  opacity: 0.8;
+}
+.demo-session-list {
+  margin-top: 4px;
+}
+
+.stale-writer-banner {
+  margin: 8px 18px 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--outgoing-stroke);
+  border-radius: 12px;
+  background: var(--orange-soft);
+  color: var(--accent-text);
+  font-size: 0.8125rem;
+}
+.stale-writer-banner summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.stale-writer-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.stale-writer-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 0.75rem;
+}
+.stale-writer-row time {
+  color: var(--muted);
+}
+.rcpt-resend {
+  margin-left: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--accent-text);
+  font: inherit;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Chat workspace vertical space allocation (ui-check + B1-CX-07 / B1-CX-07b):
+   Owned by the workspace shell stylesheet (never by turn-progress.css).
+   Preserves a real readable #messages floor, keeps #chatContext / #sendTarget / #sendButton
+   visible & clickable across all heights (320px landscape through 930px desktop), retains
+   outer scroll fallback on .workspace-scroll if extreme content ever exceeds viewport height,
+   and scales chrome continuously with zero height step-cliffs. */
+.workspace-scroll:has(> #chatView:not([hidden])) {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.chat-view {
+  flex: 1 1 0;
+  min-height: clamp(56px, 18dvh, 140px);
+  overflow: hidden;
+}
+.messages {
+  flex: 1 1 0;
+  min-height: clamp(44px, 15dvh, 110px);
+  overflow-y: auto;
+  padding-top: clamp(2px, calc(0.5dvh - 1px), 4px);
+  padding-bottom: clamp(6px, calc(2dvh - 4px), 16px);
+}
+/* Transient local-service disconnect banner: non-blocking, draft-preserving (`a11y-check`). */
+.reconnect-banner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  padding: 7px 16px;
+  background: var(--warning-bg);
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--warning);
+  font-size: 0.78125rem;
+  line-height: 1.4;
+  min-width: 0;
+}
+.reconnect-banner[hidden] {
+  display: none;
+}
+.reconnect-banner-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.reconnect-banner-text {
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.reconnect-banner-retry {
+  flex-shrink: 0;
+  color: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+.reconnect-banner-retry:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.send-button.is-offline-guarded {
+  opacity: 0.56;
+  cursor: not-allowed;
+}
+@media (max-width: 650px) {
+  .reconnect-banner {
+    padding: 6px 10px;
+    font-size: 0.75rem;
+  }
+}
+.room-header {
+  padding-top: clamp(2px, calc(3dvh - 10px), 18px);
+  padding-bottom: clamp(2px, calc(2dvh - 7px), 12px);
+  gap: clamp(4px, 1dvh, 8px) clamp(6px, 2dvh, 16px);
+}
+.room-trust-bar {
+  flex: 1 0 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  margin-top: 2px;
+}
+.room-trust-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--warning-bg);
+  color: var(--warning);
+  font-size: 0.71875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.room-header h1 {
+  font-size: clamp(0.875rem, calc(2.5dvh + 0.25rem), 1.625rem);
+  margin: clamp(0px, calc(0.5dvh - 2px), 2px) 0 clamp(0px, calc(1dvh - 4px), 4px);
+}
+.room-eyebrow {
+  font-size: clamp(0.625rem, calc(1dvh + 0.3125rem), 0.75rem);
+  line-height: 1.15;
+}
+.room-actions .button:not(.room-action) {
+  min-height: clamp(24px, calc(3dvh + 10px), 36px);
+  padding-top: clamp(2px, calc(1.5dvh - 4px), 9px);
+  padding-bottom: clamp(2px, calc(1.5dvh - 4px), 9px);
+}
+.room-actions .room-action {
+  min-height: clamp(24px, calc(3dvh + 10px), 36px);
+}
+@media (min-width: 651px) {
+  .room-actions .room-action {
+    padding-top: clamp(2px, calc(1.5dvh - 4px), 9px);
+    padding-bottom: clamp(2px, calc(1.5dvh - 4px), 9px);
+  }
+}
+.view-toolbar {
+  padding-top: clamp(1px, calc(0.6dvh - 2px), 4px);
+  padding-bottom: clamp(2px, calc(1dvh - 3px), 9px);
+  gap: clamp(3px, calc(0.8dvh - 1px), 8px) 10px;
+}
+.tabs {
+  padding: clamp(2px, calc(0.5dvh - 1px), 4px);
+}
+.tabs button {
+  min-height: clamp(22px, calc(2.5dvh + 10px), 32px);
+  padding-top: clamp(1px, calc(1dvh - 3px), 6px);
+  padding-bottom: clamp(1px, calc(1dvh - 3px), 6px);
+}
+.view-controls .button,
+.view-controls .text-button,
+.wake-control {
+  min-height: clamp(22px, calc(2.5dvh + 10px), 33px);
+  padding-top: clamp(1px, calc(1dvh - 3px), 6px);
+  padding-bottom: clamp(1px, calc(1dvh - 3px), 6px);
+}
+.chat-bar {
+  padding-bottom: clamp(1px, calc(1dvh - 3px), 6px);
+}
+.chat-context {
+  padding-top: clamp(1px, calc(2dvh - 8px), 12px);
+  padding-bottom: clamp(1px, calc(2dvh - 8px), 12px);
+  line-height: 1.25;
+}
+.chat-bar .chat-context {
+  padding-top: clamp(1px, calc(0.8dvh - 2px), 5px);
+  padding-bottom: clamp(1px, calc(0.4dvh - 1px), 2px);
+}
+.composer {
+  margin-top: clamp(2px, calc(1.5dvh - 4px), 10px);
+  margin-bottom: max(clamp(4px, calc(2.5dvh - 8px), 20px), env(safe-area-inset-bottom));
+}
+.composer-target {
+  padding-top: clamp(2px, calc(1.8dvh - 5px), 12px);
+}
+.composer-target select {
+  min-height: clamp(22px, calc(1.5dvh + 15px), 29px);
+  height: auto;
+}
+.composer textarea {
+  min-height: clamp(24px, calc(8dvh - 12px), 68px);
+  max-height: clamp(36px, 12dvh, 148px);
+  padding-top: clamp(2px, calc(1.5dvh - 4px), 10px);
+  padding-bottom: clamp(2px, calc(1.5dvh - 4px), 10px);
+  line-height: 1.35;
+}
+/* Keep attachment preview to a single ellipsized row with a pinned remove button so
+   attaching short or long-named files never collapses #messages on compact/landscape viewports. */
+.attachment-preview {
+  position: relative;
+  display: inline-block;
+  max-width: calc(100% - 24px);
+  margin: 0 clamp(10px, 2vw, 16px) clamp(3px, calc(1.2dvh - 2px), 10px);
+  padding: clamp(2px, calc(0.8dvh - 1px), 6px) 28px clamp(2px, calc(0.8dvh - 1px), 6px) clamp(8px, 1.5vw, 12px);
+  font-size: clamp(0.71875rem, calc(0.4dvh + 0.625rem), 0.8125rem);
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: top;
+}
+.attachment-preview button {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0 4px;
+}
+.composer-bottom {
+  padding-bottom: clamp(4px, calc(1.5dvh - 3px), 12px);
+}
+.composer-bottom .send-button {
+  min-height: clamp(24px, calc(2.5dvh + 12px), 38px);
+  padding-top: clamp(2px, calc(1.2dvh - 3px), 9px);
+  padding-bottom: clamp(2px, calc(1.2dvh - 3px), 9px);
+}
+/* Landscape phones (460px-650px wide) have plenty of width for a single-row composer footer,
+   reclaiming vertical height without introducing any height media-query cliff. */
+@media (max-width: 650px) and (min-width: 460px) {
+  .composer-bottom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px clamp(4px, calc(1.5dvh - 3px), 9px);
+  }
+  .composer-bottom .wake-preview {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .composer-bottom .send-button {
+    margin-left: auto;
+    flex: 0 0 auto;
+  }
+}

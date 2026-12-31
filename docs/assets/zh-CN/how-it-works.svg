@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 488" width="960" height="488" role="img" aria-label="Keelbay 工作原理与完整架构：本机编程 Agent 通过本地守护进程（隔离 Git Worktree、SHA-256 独立盲审、受控记忆与门禁演进）连接至零框架工作台">
+  <defs>
+    <linearGradient id="bgGradZh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbf7f1"/>
+      <stop offset="100%" stop-color="#f3ece2"/>
+    </linearGradient>
+    <linearGradient id="coreGradZh" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#272e31"/>
+      <stop offset="100%" stop-color="#1e2427"/>
+    </linearGradient>
+    <filter id="cardShadowZh" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#272e31" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrowTerracottaZh" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#d87243"/>
+    </marker>
+    <marker id="arrowCharcoalZh" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#5c666b"/>
+    </marker>
+    <style>
+      .f-sans { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; }
+      .f-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    </style>
+  </defs>
+
+  <!-- Outer Editorial Canvas -->
+  <rect x="1" y="1" width="958" height="486" rx="20" fill="url(#bgGradZh)" stroke="#e4dacb" stroke-width="1.5"/>
+
+  <!-- Top Header Bar -->
+  <text x="32" y="34" class="f-sans" font-size="12" font-weight="700" fill="#a25530" letter-spacing="0.8">KEELBAY 工作原理 · 100% 本地运行于 127.0.0.1</text>
+  <rect x="744" y="16" width="184" height="24" rx="12" fill="#e8efe9" stroke="#bfd6c5" stroke-width="1"/>
+  <circle cx="760" cy="28" r="4" fill="#3b7d5e"/>
+  <text x="772" y="32" class="f-sans" font-size="11.5" font-weight="600" fill="#2c5e47">零云端中转 · 零遥测上报</text>
+
+  <!-- ROW 1: Local Coding Agents -->
+  <g filter="url(#cardShadowZh)">
+    <rect x="32" y="54" width="276" height="74" rx="14" fill="#ffffff" stroke="#e4dacb" stroke-width="1.2"/>
+    <rect x="48" y="72" width="38" height="38" rx="10" fill="#272e31"/>
+    <text x="67" y="96" text-anchor="middle" class="f-mono" font-size="15" font-weight="700" fill="#f7efe6">C›</text>
+    <text x="98" y="87" class="f-sans" font-size="15" font-weight="700" fill="#22282b">Codex CLI</text>
+    <text x="98" y="106" class="f-sans" font-size="12" fill="#687075">开发执行 · 保留原生账号与沙盒</text>
+  </g>
+
+  <g filter="url(#cardShadowZh)">
+    <rect x="342" y="54" width="276" height="74" rx="14" fill="#ffffff" stroke="#e4dacb" stroke-width="1.2"/>
+    <rect x="358" y="72" width="38" height="38" rx="10" fill="#d87243"/>
+    <text x="377" y="97" text-anchor="middle" class="f-sans" font-size="18" font-weight="700" fill="#fffaf4">✳</text>
+    <text x="408" y="87" class="f-sans" font-size="15" font-weight="700" fill="#22282b">Claude Code</text>
+    <text x="408" y="106" class="f-sans" font-size="12" fill="#687075">独立盲审 · 逐字核对精确原件</text>
+  </g>
+
+  <g filter="url(#cardShadowZh)">
+    <rect x="652" y="54" width="276" height="74" rx="14" fill="#ffffff" stroke="#e4dacb" stroke-width="1.2"/>
+    <rect x="668" y="72" width="38" height="38" rx="10" fill="#3a4449"/>
+    <text x="687" y="96" text-anchor="middle" class="f-sans" font-size="15" font-weight="700" fill="#f7efe6">A</text>
+    <text x="718" y="87" class="f-sans" font-size="15" font-weight="700" fill="#22282b">Antigravity</text>
+    <text x="718" y="106" class="f-sans" font-size="12" fill="#687075">回归核验与跨会话续办接手</text>
+  </g>
+
+  <!-- Connector Arrows: Agents <-> Local Daemon -->
+  <line x1="170" y1="128" x2="170" y2="174" stroke="#d87243" stroke-width="2" marker-end="url(#arrowTerracottaZh)"/>
+  <line x1="480" y1="128" x2="480" y2="174" stroke="#d87243" stroke-width="2" marker-end="url(#arrowTerracottaZh)"/>
+  <line x1="790" y1="128" x2="790" y2="174" stroke="#d87243" stroke-width="2" marker-end="url(#arrowTerracottaZh)"/>
+  <rect x="330" y="138" width="300" height="22" rx="11" fill="#f7efe6" stroke="#e1c3b0" stroke-width="1"/>
+  <text x="480" y="153" text-anchor="middle" class="f-sans" font-size="11.5" font-weight="600" fill="#9a4b25">按回合授权 MCP 工具 + 原生宿主桥接器</text>
+
+  <!-- ROW 2: Local Keelbay Daemon Core -->
+  <g filter="url(#cardShadowZh)">
+    <rect x="32" y="180" width="896" height="176" rx="18" fill="url(#coreGradZh)" stroke="#384348" stroke-width="1.2"/>
+  </g>
+  <text x="54" y="207" class="f-sans" font-size="14" font-weight="700" fill="#fffaf4">本地 Keelbay 守护进程</text>
+  <text x="216" y="207" class="f-sans" font-size="11.5" fill="#9fa9ae">127.0.0.1 · SQLite WAL · 失败关闭访问控制</text>
+  <rect x="548" y="191" width="360" height="22" rx="11" fill="#30393d" stroke="#48565d" stroke-width="1"/>
+  <text x="728" y="206" text-anchor="middle" class="f-sans" font-size="10.5" font-weight="600" fill="#e6b672">任务 → Worktree → 独立盲审 → 返修 ↺ / 验收 ✓ → 记忆与演进</text>
+
+  <!-- Core Pillar 1 -->
+  <rect x="52" y="226" width="272" height="112" rx="12" fill="#30393d" stroke="#455157" stroke-width="1"/>
+  <rect x="66" y="240" width="8" height="20" rx="4" fill="#d87243"/>
+  <text x="84" y="255" class="f-sans" font-size="14" font-weight="700" fill="#fffaf4">1. 隔离 Git Worktree</text>
+  <text x="66" y="278" class="f-sans" font-size="12" fill="#cfd6d9">• 每步独立分支与工作目录，互不覆盖</text>
+  <text x="66" y="297" class="f-sans" font-size="12" fill="#cfd6d9">• 多 Agent 真并行改码与高亮 Diff</text>
+  <text x="66" y="316" class="f-sans" font-size="12" fill="#cfd6d9">• 脏树保护与符号链接防逃逸守卫</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="324" y1="282" x2="342" y2="282" stroke="#d87243" stroke-width="2" marker-end="url(#arrowTerracottaZh)"/>
+
+  <!-- Core Pillar 2 -->
+  <rect x="344" y="226" width="272" height="112" rx="12" fill="#30393d" stroke="#455157" stroke-width="1"/>
+  <rect x="358" y="240" width="8" height="20" rx="4" fill="#59a684"/>
+  <text x="376" y="255" class="f-sans" font-size="14" font-weight="700" fill="#fffaf4">2. SHA-256 独立盲审</text>
+  <text x="358" y="278" class="f-sans" font-size="12" fill="#cfd6d9">• 审阅者完整通读原件后签收</text>
+  <text x="358" y="297" class="f-sans" font-size="12" fill="#cfd6d9">• 锁定精确哈希，旧版/篡改自动拒收</text>
+  <text x="358" y="316" class="f-sans" font-size="12" fill="#cfd6d9">• 返修闭环或验收 + 脱敏审阅快照</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="616" y1="282" x2="634" y2="282" stroke="#d87243" stroke-width="2" marker-end="url(#arrowTerracottaZh)"/>
+
+  <!-- Core Pillar 3 -->
+  <rect x="636" y="226" width="272" height="112" rx="12" fill="#30393d" stroke="#455157" stroke-width="1"/>
+  <rect x="650" y="240" width="8" height="20" rx="4" fill="#e6a95c"/>
+  <text x="668" y="255" class="f-sans" font-size="14" font-weight="700" fill="#fffaf4">3. 受控记忆与双层演进</text>
+  <text x="650" y="278" class="f-sans" font-size="12" fill="#cfd6d9">• SQLite FTS5 + 可选本地 MLX 精排</text>
+  <text x="650" y="297" class="f-sans" font-size="12" fill="#cfd6d9">• 一键遗忘，磁盘零明文防静默复活</text>
+  <text x="650" y="316" class="f-sans" font-size="12" fill="#cfd6d9">• 回放与沙盒验证后显式采用 / 撤回</text>
+
+  <!-- Connector Arrows: Daemon -> Workbench -->
+  <line x1="480" y1="356" x2="480" y2="394" stroke="#5c666b" stroke-width="2" marker-end="url(#arrowCharcoalZh)"/>
+  <rect x="306" y="362" width="348" height="22" rx="11" fill="#ffffff" stroke="#d8cec0" stroke-width="1"/>
+  <text x="480" y="377" text-anchor="middle" class="f-sans" font-size="11.5" font-weight="600" fill="#465055">增量游标快照（体积省 95.9%）+ 实时 SSE 流</text>
+
+  <!-- ROW 3: Zero-Framework Workbench -->
+  <g filter="url(#cardShadowZh)">
+    <rect x="32" y="400" width="896" height="68" rx="14" fill="#ffffff" stroke="#e4dacb" stroke-width="1.2"/>
+  </g>
+  <text x="54" y="427" class="f-sans" font-size="14" font-weight="700" fill="#22282b">零框架原生 TypeScript 工作台</text>
+  <text x="54" y="449" class="f-sans" font-size="12" fill="#687075">零套娃弹窗 · 400% 缩放与快捷键 · 10 万消息约 161 MiB</text>
+
+  <!-- Workbench Surface Pills -->
+  <g class="f-sans" font-size="11.5" font-weight="600">
+    <rect x="470" y="416" width="102" height="32" rx="9" fill="#fdf1ea" stroke="#ecc7b3"/>
+    <text x="521" y="436" text-anchor="middle" fill="#a24d24">交付与 Diff</text>
+
+    <rect x="582" y="416" width="76" height="32" rx="9" fill="#f4efe8" stroke="#dfd5c7"/>
+    <text x="620" y="436" text-anchor="middle" fill="#323a3e">阅读器</text>
+
+    <rect x="668" y="416" width="84" height="32" rx="9" fill="#eef6f2" stroke="#c5dfd2"/>
+    <text x="710" y="436" text-anchor="middle" fill="#2a6149">只读旁问</text>
+
+    <rect x="762" y="416" width="146" height="32" rx="9" fill="#f4efe8" stroke="#dfd5c7"/>
+    <text x="835" y="436" text-anchor="middle" fill="#323a3e">房间 · 流程 · 学习</text>
+  </g>
+</svg>

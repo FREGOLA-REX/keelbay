@@ -1,0 +1,38 @@
+{
+  "name": "keelbay",
+  "version": "1.1.1",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yyfmi-dot/keelbay.git"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "node scripts/test-all.mjs",
+    "test:web": "npm run build -w @keelbay/web && node scripts/test-all.mjs --web",
+    "test:package": "npm run package:local && node scripts/packaged-acceptance.mjs",
+    "mcp:config": "node packages/mcp/bin/keelbay-mcp.mjs --print-config",
+    "typecheck": "tsc -p tsconfig.json && tsc -p apps/web/tsconfig.json",
+    "test:core": "npm test -w @keelbay/core",
+    "test:adapters": "npm test -w @keelbay/adapters",
+    "dev:web": "npm run dev -w @keelbay/web",
+    "demo": "VITE_KEELBAY_API= npm run build -w @keelbay/web && npm run demo -w @keelbay/daemon --",
+    "daemon:demo": "npm run demo -w @keelbay/daemon",
+    "pair": "npm run start -w @keelbay/daemon -- pair",
+    "daemon:discover": "npm run start -w @keelbay/daemon -- discover",
+    "daemon:serve": "npm run serve -w @keelbay/daemon",
+    "package:local": "npm run typecheck && VITE_KEELBAY_API= npm run build -w @keelbay/web && node scripts/package.mjs",
+    "up": "VITE_KEELBAY_API= npm run build -w @keelbay/web && npm run start -w @keelbay/daemon -- up"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

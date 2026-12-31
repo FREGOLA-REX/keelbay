@@ -1,0 +1,90 @@
+.inspector .shared-files {
+  margin-top: 12px;
+}
+.file-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.file-heading h3 {
+  margin: 0;
+}
+.file-origins {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  margin-bottom: 8px;
+  border-radius: 9px;
+  background: var(--card-strong);
+}
+.file-origins button {
+  flex: auto;
+  padding: 6px 3px;
+  border-radius: 7px;
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+.file-origins button:hover,
+.file-origins button[aria-pressed="true"] {
+  color: var(--ink);
+}
+.file-origins button[aria-pressed="true"] {
+  background: var(--panel);
+  box-shadow: var(--shadow-sm);
+}
+.shared-files input,
+.file-pages button {
+  min-width: 0;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  font: inherit;
+  font-size: 0.8125rem;
+}
+.shared-files [type="search"] {
+  width: 100%;
+  padding: 8px 10px;
+}
+.file-pages,
+.file-pages label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.file-pages {
+  margin-top: 8px;
+  justify-content: space-between;
+}
+.file-pages input {
+  width: 5ch;
+  min-width: 44px;
+  text-align: center;
+  padding: 6px 2px;
+}
+.file-pages button {
+  min-width: 2.125rem;
+  min-height: 2rem;
+  padding: 0 0.35rem;
+  font-size: 1.1875rem;
+}
+.file-pages button[aria-disabled="true"] {
+  opacity: .45;
+  cursor: default;
+}
+.file-pages button[aria-disabled="false"]:hover {
+  border-color: var(--ink);
+}
+.shared-files .inspector-caption {
+  margin-top: 8px;
+}
+.shared-files .artifact-card small {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}

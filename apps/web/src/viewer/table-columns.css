@@ -1,0 +1,108 @@
+.csv-separator {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 14px;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+.csv-separator select {
+  padding: 5px 9px;
+  color: var(--ink);
+  background: var(--card);
+  border-radius: 6px;
+  font: inherit;
+}
+.pick-columns, .column-editor button {
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink-2);
+  font-weight: 600;
+  font-size: 0.75rem;
+  padding: 8px 12px;
+  white-space: nowrap;
+}
+.pick-columns {
+  margin-left: auto;
+}
+.pick-columns[aria-expanded="true"], .column-editor button:not(:disabled):hover {
+  color: var(--accent-text);
+  background: var(--card-strong);
+}
+.column-editor {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 0 1 auto;
+  max-height: 100%;
+  overflow: auto;
+  border-bottom: 1px solid var(--line-strong);
+  background: var(--panel);
+}
+.column-editor ~ :is(.data-scroll, .record-fields) {
+  opacity: .65;
+}
+.column-editor > div:not(.column-list) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 10px 14px;
+}
+.column-editor input[type="search"] {
+  flex: 1 1 180px;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+}
+.column-editor [role="status"] {
+  font-size: 0.8125rem;
+  margin-right: auto;
+}
+.column-editor [data-apply] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.column-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  align-content: start;
+  flex: 0 1 auto;
+  min-height: 56px;
+  overflow: auto;
+  padding: 6px;
+  border-block: 1px solid var(--line);
+}
+.column-list > span {
+  padding: 12px;
+  color: var(--muted);
+}
+.column-list label:not([hidden]) {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.column-list label:hover {
+  background: var(--card);
+}
+.column-list small {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.column-list input {
+  flex: none;
+  height: 16px;
+  width: 16px;
+  accent-color: var(--accent-text);
+}

@@ -1,0 +1,108 @@
+.prose {
+  line-height: 1.65;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  color: var(--ink);
+  min-width: 0;
+}
+.prose :is(h1, h2, h3, h4, h5, h6) {
+  font-size: 0.9375rem;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  font-weight: 650;
+  white-space: normal;
+  margin: 1.2em 0 0.5em;
+}
+.prose h1 {
+  font-size: 1.125rem;
+}
+.prose h2 {
+  font-size: 1rem;
+}
+.prose :is(p, ul, ol, pre, blockquote, .prose-table) {
+  color: inherit;
+  margin: 0.7em 0;
+}
+.prose :is(ul, ol) {
+  padding-left: 1.45em;
+}
+.prose blockquote {
+  padding: 0.3em 1em;
+  background: var(--card);
+  border-left: 3px solid var(--line-strong);
+}
+.prose a {
+  color: var(--info);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose pre {
+  font: 0.75rem/1.65 var(--mono);
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--card);
+  max-height: 350px;
+  overflow: auto;
+}
+.prose code {
+  font: 0.75rem/1.5 var(--mono);
+  background: var(--card);
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+}
+.prose-table {
+  overflow: auto;
+  container-type: inline-size;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  max-width: 100%;
+}
+.prose table {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.prose :is(th, td) {
+  /* Reserve readable content width independently of responsive cell padding. */
+  box-sizing: content-box;
+  min-width: 4.25em;
+  padding: 7px 10px;
+  text-align: left;
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+.prose td:first-child {
+  min-width: 8.5em;
+}
+@container (max-width: 420px) {
+  .prose :is(th, td) {
+    padding-inline: clamp(5px, 3cqi, 10px);
+  }
+}
+.prose th {
+  word-break: keep-all;
+  background: var(--card);
+  font-weight: 600;
+}
+/* Short columns stay compact, while financial notes in Work originals
+   can use the table scroller instead of wrapping to one character per line. */
+.work-output .prose td { word-break: keep-all; }
+.prose td {
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > :last-child {
+  margin-bottom: 0;
+}

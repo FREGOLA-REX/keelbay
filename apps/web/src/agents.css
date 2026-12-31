@@ -1,0 +1,139 @@
+.agent-panel {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  font-size: 0.875rem;
+}
+.agent-panel h3 {
+  font-size: 1.3125rem;
+  letter-spacing: -0.03em;
+  margin: 4px 0 10px;
+}
+.agent-panel h4 {
+  margin: 20px 0 4px;
+}
+.agent-panel small,
+.agent-panel p {
+  color: var(--ink-2);
+  display: block;
+}
+.agent-panel p {
+  margin: 6px 0 14px;
+}
+.agent-panel .work-row,
+.agent-panel details {
+  margin-top: 16px;
+}
+.agent-panel summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.agent-panel label,
+.agent-panel .work-row {
+  min-width: 0;
+}
+.agent-panel label {
+  margin: 12px 0;
+}
+.agent-panel select,
+.agent-panel input:not([type="checkbox"]) {
+  width: 100%;
+  display: block;
+}
+.agent-picker,
+.agent-entry,
+.agent-path {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.agent-picker > label {
+  flex: auto;
+  margin: 0;
+}
+.agent-picker {
+  align-items: end;
+}
+.agent-picker select {
+  margin-bottom: 0;
+}
+.agent-summary {
+  margin: 18px 0;
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: var(--paper);
+}
+.agent-summary p:last-child {
+  margin-bottom: 0;
+}
+.agent-entry {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.agent-entry > div:first-child {
+  flex: 1 1 250px;
+  min-width: 0;
+}
+.agent-entry [data-version-content],
+.agent-choice [data-version-content] {
+  display: block;
+  white-space: pre-wrap;
+  margin-top: 6px;
+}
+.agent-status small {
+  color: var(--warning);
+}
+.agent-status [data-result="available"] {
+  color: var(--good);
+}
+.agent-panel label.agent-choice {
+  display: flex;
+  flex-direction: row;
+  align-items: start;
+  gap: 12px;
+  cursor: pointer;
+}
+.agent-path {
+  margin: 10px 0;
+}
+.agent-path small {
+  flex: 1 1 150px;
+}
+.agent-status .button {
+  margin-top: 6px;
+}
+.agent-panel #agentEdition {
+  border-bottom: 1px solid var(--line);
+  margin: 0 0 16px;
+  padding-bottom: 8px;
+}
+.agent-panel .context-copy {
+  max-height: 42dvh;
+  overflow: auto;
+  background: var(--paper);
+  padding: 14px;
+  border-radius: 12px;
+}
+.agent-panel .context-footer {
+  gap: 8px;
+}
+.agent-panel .button {
+  font-size: 0.8125rem;
+}
+.agent-panel .work-row {
+  flex-wrap: wrap;
+}
+.agent-mental-model {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0 0 14px;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+.agent-hint {
+  margin-top: 4px;
+  max-width: 280px;
+  color: var(--ink-2);
+}

@@ -1,0 +1,16 @@
+.native-usage {
+  margin-block: 10px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.native-usage button { white-space: normal; text-align: start; color: var(--accent-text); }
+.native-usage button[aria-disabled="true"] { cursor: progress; }
+.native-usage [role="status"]:not(:empty) {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-inline-start: 2px solid var(--line);
+  color: var(--ink-2);
+  white-space: pre-line;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+}

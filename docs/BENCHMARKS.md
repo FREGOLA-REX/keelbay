@@ -1,0 +1,67 @@
+# Benchmarks & Verification
+
+[Back to README](../README.md) · [简体中文版本](zh-CN/BENCHMARKS.md)
+
+Keelbay separates deterministic offline engineering checks, quiet-host performance benchmarks, and live-model evaluations. Offline tests never count as live model quality claims, and denominators are reported explicitly without pooling across cohorts.
+
+<p align="center">
+  <img src="assets/benchmarks.svg" width="900" alt="Keelbay Measured Impact visual benchmark summary">
+</p>
+
+## Runtime Performance
+
+Measured on Apple Silicon (`macOS`, Node.js 24, quiet host) with native TypeScript UI and SQLite WAL persistence:
+
+| Benchmark | Workload | Measured Result |
+| --- | --- | --- |
+| 100k-message resident store (`scripts/bench.ts 100000 --resident --incremental --search`) | 100,000 messages, 10 incremental refreshes, 300 HTTP sends, 300 SSE deliveries, 3,000 receipts | Build throughput **13,338 msg/s**; `accept+persist` **P95 3.6 ms**; 10-refresh RSS **160.8 MiB** (idle+GC **162.7 MiB**, V8 heap **37.4 MiB**); incremental snapshot **82.2 KiB** (**95.9%** smaller, **1–2 ms**); stored page **P95 0.3 ms**; HTTP send **P95 14.8–18.6 ms**; event -> SSE **P95 6.9–8.1 ms** |
+| Cold 500-work + 102.4k-message daemon benchmark (3 cold restarts) | 102,400 messages + 500 historical works + 50 sessions + 10 rooms (3 cold runs) | Peak RSS **156.3–168.7 MiB** (post-GC **138.2–143.9 MiB**); unchanged incremental snapshot **2.15–2.59 ms** median |
+| Live daemon end-to-end telemetry | Sustained interactive HTTP + SQLite + SSE + 45-message UI burst + FTS5 search + Ask Aside | Peak RSS **181.3 MiB**; HTTP **P95 2.07 ms**; `POST + SQLite + SSE` roundtrip **P95 5.37 ms**; 45-burst UI render **P95 45.7–48.0 ms**; search **P95 4.30 ms**; Ask Aside **P95 3.14 ms** |
+| Progressive context supply budget | Single-step scoped worker tool catalog + paginated diffs | Scoped worker tool schema **8.4 KiB** (`<= 9 KiB`, vs `20.0 KiB` untrimmed); large worktree diff summary **< 4 KiB** with UTF-8-safe `<= 14 KiB` pagination |
+
+## Dual-Layer Self-Improvement
+
+Evaluated under fixed authorization boundaries, explicit original reading, and independent grading:
+
+| Cohort | Design | Measured Outcome |
+| --- | --- | --- |
+| **Set A (Capability Decomposition)** | 32 pre-registered primary tasks across 6 task families + 7 structural controls | Combined individual + team RSI achieved **32/32** formal deliveries vs **16/32** for fixed team baseline; **7/7** structural controls passed |
+| **Set B (Held-Out Paired Comparison)** | 30 independent held-out tasks (paired runs, evaluated at task level without inflating `N`) | **30/30** paired wins for the combined system with **26.4% fewer model calls** (first run missed 1 task due to a recorded harness condition; re-verified after single-item repair, both recorded transparently) |
+
+## Memory and Governance
+
+Evaluated across 14 live-model scenarios (60 primary runs) plus deterministic revocation and isolation checks:
+
+- **Formal delivery accuracy**: improved from **5/10** (memory off) to **9/10** (`auto-hybrid` governed memory).
+- **Context efficiency (`auto-hybrid` vs `off`)**: tool calls **-53%**, original bytes read **-72%**, input tokens **-28%**.
+- **Revocation boundary**: **2/2** live revocation scenarios cleared downstream access immediately with zero plaintext left on disk.
+
+## Local MLX Semantic Retrieval
+
+Evaluated across 44 queries covering held-out positives and unrelated negative controls on Apple Silicon:
+
+- **Held-out Top-1 precision**: **18/18** and **8/8** across both holdout splits.
+- **Negative controls**: **0** false-positive recalls on unrelated queries.
+- When local MLX weights are absent, Keelbay falls back transparently to SQLite FTS5 (`retrieval-index/v6`) lexical and exact matching with zero degradation to core collaboration.
+
+## Automated Test Coverage
+
+Reproduce the complete offline engineering suite locally on Node.js `22.13+` or `24`:
+
+```bash
+npm run typecheck
+node scripts/check-imports.mjs
+npm test
+npm test -w @keelbay/web
+npm run build -w @keelbay/web
+```
+
+- **Package & Web Unit Tests (`156` files / `1,555` tests)**:
+  - `@keelbay/core`: `19` files / `177` tests
+  - `@keelbay/adapters`: `8` files / `109` tests
+  - `@keelbay/mcp`: `6` files / `38` tests
+  - `@keelbay/daemon`: `122` files / `1,225` tests
+  - `@keelbay/web`: `1` file / `6` tests (`apps/web/tests/delivery-conclusion.test.mjs`)
+  - End-to-end deterministic path scripts: `scripts/refund-path.mjs` and `scripts/snapshot-path.mjs`
+- **Zero-Modal Chromium E2E (`npm run test:web`)**: **34** active browser suites (**68** invocations across EN/ZH, Light/Dark, keyboard navigation, CJK IME, `320–1440px` viewports, `200%`/`400%` text zoom, disconnect revocation, and crash recovery).
+- **OS Sandbox & Packaging**: **6/6** macOS Seatbelt kernel probes (`sandbox-exec` deny-default file/loopback/fork/secret checks) and clean empty-cache offline tarball acceptance (`npm run test:package`).

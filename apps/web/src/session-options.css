@@ -1,0 +1,35 @@
+.member-option .member-info {
+  gap: 4px;
+}
+.member-option .member-info b,
+.member-option .member-info small {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.choice-id bdi {
+  display: block;
+  font-size: 0.6875rem;
+  font-family: var(--mono);
+  color: var(--ink);
+  user-select: text;
+}
+.member-info .session-alias,
+.session-alias {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .member-option {
+    display: grid;
+    align-items: start;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .member-option .avatar {
+    display: none;
+  }
+}

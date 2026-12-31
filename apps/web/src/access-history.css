@@ -1,0 +1,83 @@
+.dialog details.access-history {
+  margin: 10px 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dialog .access-history > summary {
+  cursor: pointer;
+  color: var(--ink-2);
+  font-weight: 500;
+  font-size: 0.8125rem;
+}
+.dialog .access-history > div {
+  margin: 8px 0;
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 14px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+.dialog .access-history header,
+.dialog .access-recipient strong {
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.dialog .access-history small {
+  display: block;
+  color: var(--ink-2);
+  margin-top: 7px;
+  line-height: 1.5;
+  font-size: 0.75rem;
+}
+.access-recipient {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+.access-recipient > div,
+.access-actions {
+  display: flex;
+  gap: 2px 10px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.access-recipient time {
+  font-size: 0.75rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.access-actions {
+  margin-top: 10px;
+}
+.dialog .access-history .button {
+  font-size: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.access-link {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.dialog .access-link small {
+  margin: 0;
+  text-transform: capitalize;
+}
+.access-recipient {
+  container-type: inline-size;
+}
+@container (max-width:325px) {
+  .access-recipient > div {
+    display: grid;
+    margin-top: 5px;
+    gap: 0;
+  }
+}

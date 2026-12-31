@@ -1,0 +1,31 @@
+{
+  "name": "@keelbay/mcp",
+  "version": "1.1.1",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "keelbay-mcp": "./src/cli.ts"
+  },
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./local": "./src/local.ts",
+    "./launcher": "./bin/keelbay-mcp.mjs"
+  },
+  "scripts": {
+    "start": "tsx ./src/cli.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@keelbay/adapters": "1.1.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

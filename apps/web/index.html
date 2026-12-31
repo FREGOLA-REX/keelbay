@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23272e31'/%3E%3Cpath d='M13 18a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v17.5a2 2 0 0 1-.82 1.62L16.2 43.3A2 2 0 0 1 13 41.68V18Z' fill='%23f7efe6'/%3E%3Cpath d='M51 18a3 3 0 0 0-3-3h-9a2 2 0 0 0-2 2v17.5a2 2 0 0 0 .82 1.62l9.98 7.18A2 2 0 0 0 51 41.68V18Z' fill='%23f7efe6' opacity='.88'/%3E%3Cpath d='M32 13 41 24.5 32 52 23 24.5 32 13Z' fill='%23d87243'/%3E%3Cpath d='M15.5 47.5 32 55l16.5-7.5' fill='none' stroke='%23d87243' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <title>Keelbay · sessions that work together</title>
+  </head>
+  <body>
+    <div class="app-shell" id="appShell">
+      <button type="button" class="nav-scrim" id="navScrim" aria-label="Close navigation" hidden></button>
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <span class="brand-lockup" dir="ltr"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="22" height="22"><path d="M13 18a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v17.5a2 2 0 0 1-.82 1.62L16.2 43.3A2 2 0 0 1 13 41.68V18Z" fill="#f7efe6"/><path d="M51 18a3 3 0 0 0-3-3h-9a2 2 0 0 0-2 2v17.5a2 2 0 0 0 .82 1.62l9.98 7.18A2 2 0 0 0 51 41.68V18Z" fill="#f7efe6" opacity="0.88"/><path d="M32 13 41 24.5 32 52 23 24.5 32 13Z" fill="#d87243"/><path d="M15.5 47.5 32 55l16.5-7.5" fill="none" stroke="#d87243" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>keelbay</span></span
+          ><button type="button" class="appearance-toggle" data-appearance aria-haspopup="dialog" aria-controls="appearanceDialog" title="Appearance" aria-label="Appearance">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
+          <button type="button" class="nav-close" id="navClose" aria-label="Close navigation">×</button>
+        </div>
+        <button class="workspace" id="workspaceButton">
+          <span class="workspace-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v10l-5 3V5Z"/><path d="M20 5h-5v10l5 3V5Z"/><path d="M12 4v15"/></svg></span><span>Workspace<small>Work and projects</small></span
+          ><span class="local-dot" id="workspaceDot"></span>
+        </button>
+        <label class="search"
+          ><span aria-hidden="true">⌕</span
+          ><input
+            id="sessionSearch"
+            type="search"
+            placeholder="Quick find…"
+            aria-label="Open command palette"
+          /><kbd dir="ltr">⌘ K</kbd></label
+        >
+        <button type="button" id="projectsNav" hidden><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 5q0-2 2-2h4l2 2h6q2 0 2 2v8q0 2-2 2H4q-2 0-2-2Z"/><path d="M2 8h16"/></svg>Projects<span aria-hidden="true">›</span></button>
+        <div id="workbenchCounters" class="workbench-counters" hidden></div>
+        <div class="sidebar-heading">
+          <span>Rooms</span><button id="createRoom" aria-label="New room">＋</button>
+        </div>
+        <nav id="roomList" aria-label="Rooms"></nav>
+        <div id="worktreeSection" class="sidebar-tree-section" hidden>
+          <div class="sidebar-heading">
+            <span id="worktreeHeadingLabel">Worktrees</span><button type="button" id="refreshWorktrees" aria-label="Refresh worktrees">↻</button>
+          </div>
+          <div id="worktreeTree" class="worktree-tree"></div>
+        </div>
+        <div id="activeWorksSection" class="sidebar-tree-section" hidden>
+          <div class="sidebar-heading">
+            <span id="activeWorksHeadingLabel">Active work</span>
+          </div>
+          <div id="activeWorksTree" class="active-works-tree"></div>
+        </div>
+        <div class="sidebar-heading sources-heading">
+          <span>Sessions</span><button id="createSession" aria-label="Find local sessions">＋</button>
+        </div>
+        <div id="sessionTree" class="session-tree"></div>
+        <details id="archivedSessions" class="archived-sessions" hidden>
+          <summary><span>Archived</span><small id="archivedCount"></small></summary>
+          <div id="archivedList" class="archived-list"></div>
+        </details>
+        <div class="sidebar-footer">
+          <span class="local-dot" id="connectionDot"></span><span id="connectionLabel">Connecting to the local service…</span
+          ><button id="reconnect" title="Reconnect to the local service">Refresh</button>
+        </div>
+      </aside>
+      <div class="workspace-main">
+        <header class="topbar">
+          <button type="button" class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+          <div class="breadcrumb">
+            <button type="button" id="workspaceCrumb">Workspace</button><span>/</span><strong id="currentLocation">Keelbay Studio</strong>
+          </div>
+          <div class="topbar-actions">
+            <span class="simulation-label" id="daemonLabel">Local service</span
+            ><button id="openContext" class="text-button" hidden>Context</button
+            ><button id="globalRules" class="text-button" aria-label="Global rules" title="Global rules"><span>Global rules</span><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h4m4 0h8M4 17h9m4 0h3"/><circle cx="10" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/></svg></button
+            ><button id="showInspector" class="icon-button" aria-label="Show details" aria-controls="inspector"><svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M15 4v16"/></svg></button>
+          </div>
+        </header>
+        <div id="reconnectBanner" class="reconnect-banner" role="status" aria-live="polite" hidden>
+          <span class="reconnect-banner-dot" aria-hidden="true"></span>
+          <span id="reconnectBannerText" class="reconnect-banner-text"></span>
+          <button type="button" id="reconnectBannerRetry" class="text-button reconnect-banner-retry"></button>
+        </div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <main id="workspaceHome" hidden aria-label="Workspace overview" tabindex="-1"></main>
+        <main id="contextView" class="context-view" hidden aria-label="Context" tabindex="-1">
+          <div class="context-view-inner">
+            <div class="panel-heading">
+              <header>
+                <div><div class="room-eyebrow" id="contextEyebrow">Personal workspace</div><h1 id="contextTitle">Context</h1></div>
+                <button type="button" class="button secondary" id="closeContext" aria-label="Close context">← Back</button>
+              </header>
+              <nav id="contextTabs" aria-label="Context tools"></nav>
+              <p id="contextError" role="alert"></p>
+            </div>
+            <div id="contextBody"></div>
+          </div>
+        </main>
+        <div class="content-shell" id="contentShell">
+          <main class="main-panel">
+            <div class="workspace-scroll">
+              <section class="room-header">
+                <div>
+                  <div class="room-eyebrow" id="roomEyebrow">Room</div>
+                  <h1 id="viewTitle">Keelbay Studio</h1>
+                  <p id="viewSubtitle">Sessions from different tools, working in one room.</p>
+                </div>
+                <div class="room-actions">
+                  <button type="button" id="dlvNewWorkBtn" class="button primary" hidden>＋ New work</button>
+                  <button id="openWork" class="button secondary" hidden>Work</button>
+                  <details class="room-more-menu" id="roomMoreMenu">
+                    <summary class="button secondary" id="roomMoreLabel">Room ▾</summary>
+                    <div class="room-more-popover" role="menu">
+                      <button type="button" id="roomAuto" class="room-menu-item" role="menuitem" hidden>Auto</button>
+                      <button type="button" id="addMember" class="room-menu-item room-action" role="menuitem" aria-label="Add members" title="Add members">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a7 6 0 0 1 14 0v1m3-14v6m-3-3h6"/></svg>
+                        <span>＋ Add members</span>
+                      </button>
+                      <button type="button" id="roomRules" class="room-menu-item rule-button room-action" role="menuitem">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 7h6M9 12h6m-6 5h3"/></svg>
+                        <span id="roomRulesLabel">Room rules</span>
+                      </button>
+                      <button type="button" id="dlvRefreshBtn" class="room-menu-item" role="menuitem" hidden>↻ Refresh</button>
+                    </div>
+                  </details>
+                </div>
+                <div class="room-trust-bar" id="roomTrustBar" hidden>
+                  <span class="room-trust-badge" id="roomTrustBadge" data-room-trust-badge="shared_boundary_external_reader"></span>
+                </div>
+              </section>
+              <div class="view-toolbar">
+                <div class="tabs" role="tablist" aria-label="Views">
+                  <button data-view="delivery" role="tab" aria-selected="false">Delivery</button
+                  ><button data-view="room" role="tab" aria-selected="true">Room</button
+                  ><button data-view="chat" role="tab" aria-selected="false">Chat</button
+                  ><button data-view="flow" role="tab" aria-selected="false">Flow</button>
+                </div>
+                <div class="view-controls" id="viewControls">
+                  <button id="demoCollaboration" class="button demo-button">Watch a demo</button
+                  ><label class="wake-control"
+                    >Mode<select id="wakeMode" aria-label="Room mode">
+                      <option value="coordinator">Coordinator</option>
+                      <option value="swarm">Open floor</option>
+                      <option value="mentions">@ mentions only</option>
+                      <option value="manual">Manual</option>
+                    </select></label
+                  ><button id="pauseRoom" class="text-button">Pause room delivery</button>
+                </div>
+                <button type="button" id="dlvReturnBtn" class="button secondary" hidden></button>
+              </div>
+              <div id="workAttention" role="status" hidden>
+                <button type="button" id="answerWork" hidden></button>
+                <button type="button" id="deliveryNotice" class="work-delivery-notice" hidden></button>
+              </div>
+              <section id="deliveryView" class="delivery-view" aria-label="Delivery and diff" hidden></section>
+              <section id="roomView" class="room-view" aria-label="Room">
+                <div id="attentionBar" class="attention-bar" role="status" hidden></div>
+                <div class="office" id="office">
+                  <div class="office-floor"></div>
+                  <div class="office-light" aria-hidden="true"></div>
+                  <div class="office-window"><i class="window-sky"></i></div>
+                  <div class="office-plant"><i></i><i></i><i></i><span></span></div>
+                  <div class="room-sign"><span id="roomSignName"></span><small><i class="live-dot"></i><span id="roomStatus"></span></small><span class="room-pulse" id="roomPulse" title="Room activity over the last 12 minutes (30 s per bar)"></span></div>
+                  <div class="office-door" aria-hidden="true"><span>You</span></div>
+                  <canvas id="roomCanvas" aria-hidden="true"></canvas>
+                  <div id="workstations"></div>
+                  <div
+                    id="roomDropZone"
+                    class="drop-zone"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Add or drop a session"
+                  >
+                    <span>＋</span><small>Drop a session<br />or click to add</small>
+                  </div>
+                  <div id="roomEmpty" class="room-empty" hidden></div>
+                </div>
+                <div class="room-footer">
+                  <div class="room-summary" id="roomSummary"></div>
+                  <div class="office-legend">
+                    <span><i class="legend-dot active"></i>Working</span
+                    ><span><i class="legend-dot queued"></i>Queued</span
+                    ><span><i class="legend-dot dormant"></i>Asleep</span
+                    ><span><i class="legend-dot packet"></i>In transit</span
+                    ><span><i class="legend-dot human"></i>Needs you</span
+                    ><span id="dispatchLegend" hidden><i class="legend-line dispatch"></i>Dispatch route</span>
+                  </div>
+                </div>
+              </section>
+              <section id="chatView" class="chat-view" aria-label="Chat" hidden>
+                <div class="chat-bar">
+                  <div class="chat-context" id="chatContext"></div>
+                  <div id="chatSource" class="segmented" role="tablist" aria-label="Record source" hidden>
+                    <button data-chat-source="keelbay" role="tab">In Keelbay</button
+                    ><button data-chat-source="native" role="tab" id="nativeChatTab">In its own app</button>
+                  </div>
+                </div>
+                <div id="recordStatus" class="native-sync" role="status" hidden></div>
+                <div id="messages" class="messages" aria-live="polite"></div>
+              </section>
+              <section id="flowView" class="flow-view" aria-label="Flow" hidden>
+                <div class="flow-toolbar">
+                  <div>
+                    <span class="live-dot"></span><b>Flow</b
+                    ><span id="flowCount" class="muted"></span>
+                  </div>
+                  <div>
+                    <select id="traceFilter" aria-label="Filter by thread">
+                      <option value="all">All threads</option></select
+                    ><button id="pauseAnimation" class="text-button">Pause motion</button>
+                  </div>
+                </div>
+                <div class="flow-layout">
+                  <div class="flow-pane">
+                    <div class="flow-pane-head"><strong>Timeline</strong>Recent activity</div>
+                    <div id="flowTimeline" class="flow-timeline" aria-label="Flow timeline"></div>
+                  </div>
+                  <div class="flow-pane">
+                    <div class="flow-pane-head"><strong>Thread map</strong>Who passed what to whom<span class="graph-legend"><span class="legend-solid">— delivered</span><span class="legend-dashed">┄ replied to</span><span>● in transit</span></span></div>
+                    <div class="graph-stage">
+                      <canvas
+                        id="flowCanvas"
+                        aria-label="Thread map; read individual messages in the timeline"
+                      ></canvas>
+                      <div id="graphNodes" class="graph-nodes"></div>
+                    </div>
+                  </div>
+                  <div class="flow-pane">
+                    <div class="flow-pane-head"><strong>Inboxes</strong>All room deliveries</div>
+                    <div id="deliveryBoard" class="delivery-board" aria-label="Delivery board"></div>
+                  </div>
+                </div>
+              </section>
+              <section class="activity-panel" id="activityPanel">
+                <div class="activity-heading">
+                  <h2>Recent activity</h2>
+                  <span id="eventCounter"></span
+                  ><button id="viewAllMessages" class="text-button">Open chat ↗</button>
+                </div>
+                <div id="activityList" class="activity-list"></div>
+              </section>
+            </div>
+            <div id="turnProgressBar" class="turn-progress-bar" role="region" aria-label="Live turn progress" hidden></div>
+            <form id="composer" class="composer">
+              <div id="audienceChange" role="status" hidden></div>
+              <div class="composer-target">
+                <span id="destinationKind"></span>
+                <select id="sendTarget" aria-label="Send to"></select>
+                <button type="button" id="previewQuery" class="text-button" aria-label="Preview what they receive" title="Preview what they receive">Preview</button>
+              </div>
+              <textarea
+                id="messageInput"
+                dir="auto"
+                rows="2"
+                placeholder="Write a message, or @ a member…"
+                aria-label="Message"
+              ></textarea>
+              <div id="mentionMenu" class="mention-menu" hidden></div>
+              <div id="attachmentPreview" class="attachment-preview" hidden></div>
+              <div class="composer-bottom">
+                <button type="button" id="attachFile" class="text-button">＋ Attach</button
+                ><input type="file" id="fileInput" hidden />
+                <div id="wakePreview" class="wake-preview" aria-live="polite"></div>
+                <button type="submit" id="sendButton" class="button send-button">
+                  Send <span>↗</span>
+                </button>
+              </div>
+            </form>
+          </main>
+          <button class="inspector-shade" data-close-inspector type="button" tabindex="-1" aria-label="Close details"></button>
+          <div id="rightPaneSeam" class="right-pane-seam" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize side panel" aria-valuemin="300" aria-valuemax="960" aria-valuenow="420"></div>
+          <aside id="inspector" class="inspector" aria-label="Details"></aside>
+        </div>
+      </div>
+    </div>
+    <div id="offline" class="offline-overlay" hidden>
+      <div class="offline-card">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" width="22" height="22"><path d="M13 18a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2v17.5a2 2 0 0 1-.82 1.62L16.2 43.3A2 2 0 0 1 13 41.68V18Z" fill="#f7efe6"/><path d="M51 18a3 3 0 0 0-3-3h-9a2 2 0 0 0-2 2v17.5a2 2 0 0 0 .82 1.62l9.98 7.18A2 2 0 0 0 51 41.68V18Z" fill="#f7efe6" opacity="0.88"/><path d="M32 13 41 24.5 32 52 23 24.5 32 13Z" fill="#d87243"/><path d="M15.5 47.5 32 55l16.5-7.5" fill="none" stroke="#d87243" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2 id="connectionTitle">Connecting to the local service</h2>
+        <p id="connectionHelp">Start Keelbay on this computer.</p>
+        <div class="pair-command"><code id="connectionCommand">keelbay up</code>
+          <button type="button" class="text-button" id="copyConnection"></button></div>
+        <form id="connectOwner" hidden>
+          <label for="ownerCode">One-time workspace code</label>
+          <input type="password" autocomplete="one-time-code" spellcheck="false" id="ownerCode" aria-describedby="offlineDetail" required maxlength="64" />
+          <label class="pair-show"><input type="checkbox" id="showOwnerCode"/><span id="showOwnerLabel"></span></label>
+          <button type="submit" class="button primary">Connect workspace</button>
+        </form>
+        <p class="offline-detail" id="offlineDetail">Retrying every 2 seconds</p>
+        <button type="button" class="text-button" id="pairLanguage"></button>
+        <button type="button" class="text-button" data-appearance aria-haspopup="dialog" aria-controls="appearanceDialog">Appearance</button>
+      </div>
+    </div>
+    <dialog id="appearanceDialog" class="dialog" aria-labelledby="appearanceTitle">
+      <form method="dialog">
+        <header>
+          <div><span class="room-eyebrow">Keelbay</span><h2 id="appearanceTitle">Appearance</h2></div>
+          <button class="dialog-close" aria-label="Close appearance settings">×</button>
+        </header>
+        <fieldset aria-label="Color scheme" class="theme-options">
+          <label><input type="radio" name="appearance" value="system" /><span aria-hidden="true"></span>System</label>
+          <label><input type="radio" name="appearance" value="light" /><span aria-hidden="true"></span>Light</label>
+          <label><input type="radio" name="appearance" value="dark" /><span aria-hidden="true"></span>Dark</label>
+        </fieldset>
+        <label class="language-choice" for="languageChoice">Language
+          <select id="languageChoice">
+            <option value="en" lang="en">English</option>
+            <option value="zh-CN" lang="zh-CN">简体中文</option>
+          </select>
+        </label>
+        <footer>
+          <span role="status">Applies to this browser.</span>
+          <div class="appearance-footer-actions">
+            <button type="button" id="disconnectOwner" class="text-button" hidden>Disconnect browser</button>
+            <button class="button primary">Done</button>
+          </div>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="resultCatalog" class="dialog work-dialog" aria-labelledby="resultsTitle">
+      <header class="panel-heading">
+        <div><div class="room-eyebrow" id="resultScope"></div><h2 id="resultsTitle">Work results</h2></div>
+        <button type="button" class="dialog-close" aria-label="Close work results" id="closeResults">×</button>
+      </header>
+      <div id="resultCollection" role="group" aria-label="Work results">
+        <button type="button" aria-pressed="false" data-collection="delivered">Delivered</button>
+        <button type="button" aria-pressed="false" data-collection="accepted">Accepted work</button>
+        <button type="button" aria-pressed="true" data-collection="shared">Shared results</button>
+      </div>
+      <p id="resultHint"></p>
+      <form id="resultSearch" role="search">
+        <label>Search<input type="search" name="query" placeholder="Work, result or room" maxlength="512" autocomplete="off" autofocus /></label>
+        <label>Status<select name="status">
+          <option value="">All shares</option>
+          <option value="current">Current</option>
+          <option value="supported">Older version</option>
+          <option value="unavailable">Unavailable</option>
+          <option value="withdrawn">Stopped</option>
+        </select></label>
+        <button type="submit" class="button secondary">Search</button>
+      </form>
+      <div class="result-fields">
+        <button type="button" id="resultContent" aria-pressed="false">Search original text</button>
+        <button type="button" id="resultPartial" aria-pressed="false" hidden>Partial IDs</button>
+      </div>
+      <div class="result-toolbar"><small id="resultNotice" role="status"></small>
+        <button type="button" class="home-link" id="refreshResults">Refresh</button>
+      </div>
+      <div id="resultCards"></div>
+      <button type="button" class="button secondary" id="nextResults" hidden>Show more</button>
+    </dialog>
+    <dialog id="rulesDialog" class="dialog rules-dialog" aria-labelledby="rulesTitle">
+      <form method="dialog">
+        <header>
+          <div>
+            <span class="room-eyebrow">Every publish keeps a version</span>
+            <h2 id="rulesTitle">Room rules</h2>
+          </div>
+          <button class="dialog-close" aria-label="Close rules">×</button>
+        </header>
+      </form>
+      <div class="rule-scope">
+        <button data-scope="global">Global · KEELBAY.md</button
+        ><button data-scope="room" class="selected">This room · collaboration.md</button>
+      </div>
+      <p class="dialog-description" id="rulesDescription"></p>
+      <div class="rules-editor-wrap">
+        <button type="button" id="insertFrontmatter" class="text-button insert-frontmatter">＋ Insert policy header</button>
+        <textarea id="rulesEditor" dir="auto" spellcheck="false" aria-label="Rules (Markdown)"></textarea>
+      </div>
+      <div id="rulesPolicy" class="rules-policy" aria-live="polite"></div>
+      <div class="rule-options">
+        <label
+          >Auto rounds<input id="roundBudget" type="number" /></label
+        ><label
+          >AI messages / min<input id="messageBudget" type="number"
+        /></label
+        ><label
+          >Working at once<input id="seatBudget" type="number" /></label
+        ><label
+          >Wake-ups per thread<input id="wakeupBudget" type="number"
+        /></label>
+      </div>
+      <footer>
+        <span id="rulesValidation">Limits apply right away; the text applies from the next delivery</span
+        ><button id="publishRules" class="button send-button">Publish</button>
+      </footer>
+    </dialog>
+    <dialog id="membersDialog" class="dialog members-dialog" aria-labelledby="membersTitle">
+      <form method="dialog">
+        <header>
+          <div>
+            <span class="room-eyebrow">Pick from your registered sessions</span>
+            <h2 id="membersTitle">Add members</h2>
+          </div>
+          <button class="dialog-close" aria-label="Close">×</button>
+        </header>
+      </form>
+      <label id="joinHistoryLabel" for="joinHistory"></label>
+      <select id="joinHistory"></select>
+      <div id="memberOptions"></div>
+    </dialog>
+    <dialog id="discoverDialog" class="dialog members-dialog" aria-labelledby="discoverTitle">
+      <form method="dialog">
+        <header>
+          <div>
+            <span class="room-eyebrow">AI sessions on this computer</span>
+            <h2 id="discoverTitle">Find local sessions</h2>
+          </div>
+          <button class="dialog-close" aria-label="Close">×</button>
+        </header>
+      </form>
+      <p class="dialog-description">
+        Choose a local Codex, Claude or Antigravity session. Check its folder and delivery method before adding it. Adding a session does not send a message.
+      </p>
+      <div id="discoverOptions"></div>
+    </dialog>
+    <dialog id="nativeTurnDialog" class="dialog turn-dialog" aria-labelledby="turnHeading" aria-describedby="turnScope">
+      <div class="turn-heading">
+        <div><span id="turnRecipient" class="room-eyebrow"></span><h2 id="turnHeading">Native turn</h2></div>
+        <form method="dialog"><button class="dialog-close" aria-label="Close" autofocus>×</button></form>
+      </div>
+      <p id="turnScope">Only you can see this view. Opening it does not share anything with the room.</p>
+      <div id="turnEntries" tabindex="0" role="region" aria-label="Native record"></div>
+      <div class="turn-footer">
+        <div role="status"><span id="turnCoverage"></span><strong id="turnState"></strong></div>
+        <button type="button" id="turnMore" class="button secondary">Refresh</button>
+      </div>
+    </dialog>
+    <dialog id="confirmDialog" class="dialog confirm-dialog" aria-labelledby="confirmTitle" aria-describedby="confirmMessage">
+      <form id="confirmForm">
+        <header>
+          <h2 id="confirmTitle">Confirm</h2>
+          <button type="button" id="confirmClose" class="dialog-close" aria-label="Close">×</button>
+        </header>
+        <p id="confirmMessage" class="confirm-message"></p>
+        <div id="confirmFieldWrap" class="confirm-field-wrap" hidden>
+          <label id="confirmFieldLabel" for="confirmInput"></label>
+          <input id="confirmInput" type="text" autocomplete="off" hidden disabled />
+          <textarea id="confirmTextarea" dir="auto" rows="6" hidden disabled></textarea>
+        </div>
+        <footer>
+          <button type="button" id="confirmCancel" class="button secondary">Cancel</button>
+          <button type="submit" id="confirmSubmit" class="button primary">Confirm</button>
+        </footer>
+      </form>
+    </dialog>
+    <dialog id="nameDialog" class="dialog name-dialog" aria-labelledby="nameDialogTitle">
+      <form id="nameForm">
+        <header>
+          <h2 id="nameDialogTitle">New room</h2>
+          <button type="button" id="closeName" class="dialog-close" aria-label="Close">×</button>
+        </header>
+        <label id="nameLabel" for="nameInput">Room name</label
+        ><input id="nameInput" required maxlength="50" autocomplete="off" />
+        <textarea id="editBody" dir="auto" hidden disabled rows="7"></textarea>
+        <p id="nameDescription" class="dialog-description"></p>
+        <footer><button type="submit" class="button send-button">Done</button></footer>
+      </form>
+    </dialog>
+    <dialog id="palette" class="palette" aria-label="Command palette">
+      <div class="palette-input">
+        <span class="palette-glyph">⌘</span
+        ><input id="paletteInput" autocomplete="off" spellcheck="false" placeholder="Jump to a room or session, or run an action…" role="combobox" aria-expanded="true" aria-label="Quick find…" aria-controls="paletteList" />
+        <button type="button" id="paletteFiles" aria-pressed="false" hidden>
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path stroke-linejoin="round" d="M3 3h5l2 2h7v12H3zM3 8h14"/>
+          </svg>
+          <span>Files</span>
+        </button>
+        <kbd>esc</kbd>
+      </div>
+      <div id="fileFilters" hidden>
+        <select id="fileField" aria-label="Search by">
+          <option value="attachmentName">File name</option>
+          <option value="attachmentText">File contents</option>
+        </select>
+        <select id="fileRoom" aria-label="Search in room"></select>
+        <label><input id="wholeName" type="checkbox" /> Whole name</label>
+        <label hidden><input id="partialCode" type="checkbox" /> Partial IDs</label>
+        <div class="find-paging">
+          <button type="button" id="filePrevious" aria-label="Previous page">‹</button>
+          <span id="filePage" aria-live="polite"></span>
+          <button type="button" id="fileNext" aria-label="Next page">›</button>
+        </div>
+      </div>
+      <div id="fileFeedback" role="status" hidden></div>
+      <div id="paletteList" class="palette-list" role="listbox"></div>
+      <footer>
+        <span><kbd>↑</kbd><kbd>↓</kbd> select</span>
+        <span class="command-help"><kbd>↵</kbd> run</span>
+        <span class="command-help"><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd><kbd>4</kbd> switch view</span>
+        <span class="command-help"><kbd>/</kbd> write</span>
+        <span class="file-help"><kbd>↵</kbd> Open original</span>
+        <button type="button" class="file-help" id="fileOrigin" disabled>View message</button>
+      </footer>
+    </dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,84 @@
+.data-table td.row-no {
+  padding: 0;
+}
+.data-table [data-row-index] {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 4px;
+  width: 100%;
+  padding: 6px 9px;
+  min-height: 32px;
+  color: var(--accent-text);
+  font: 0.75rem var(--mono);
+  scroll-margin-block-start: 46px;
+}
+.data-table [data-row-index]::after {
+  content: "›";
+  font: 0.9375rem var(--sans);
+}
+.data-table [data-row-index]:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: -3px;
+}
+.record-fields {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-inline: 18px;
+  background: var(--panel);
+}
+.record-fields header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.record-fields button {
+  color: var(--accent-text);
+  padding: 8px 0;
+  font-weight: 600;
+}
+.record-fields dl {
+  display: grid;
+  grid-template-columns: minmax(102px, 28%) minmax(0, 1fr);
+  margin: 0;
+}
+.record-fields :is(dt, dd) {
+  margin: 0;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.record-fields dt {
+  color: var(--muted);
+  padding-right: 12px;
+}
+.record-fields dd {
+  font-variant-numeric: tabular-nums;
+}
+.record-fields [aria-current] {
+  background: var(--orange-soft);
+  color: var(--ink);
+  font-weight: 600;
+}
+.record-fields dt[aria-current] {
+  box-shadow: inset 3px 0 var(--accent-text);
+  padding-left: 9px;
+}
+.record-fields dt[data-position]::before {
+  content: attr(data-position) " · ";
+  font-variant-numeric: tabular-nums;
+}
+.record-fields dt[data-quoted]::before {
+  content: attr(data-position) " · “";
+}
+.record-fields dt[data-quoted]::after {
+  content: "”";
+}
