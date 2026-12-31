@@ -14,8 +14,9 @@ Measured on Apple Silicon (`macOS`, Node.js 24, quiet host) with native TypeScri
 
 | Benchmark | Workload | Measured Result |
 | --- | --- | --- |
-| 100k-message resident store (`scripts/bench.ts 100000 --resident --incremental --search`) | 100,000 messages, 10 incremental refreshes, 300 HTTP sends, 300 SSE deliveries, 3,000 receipts | Build throughput **13,338 msg/s**; `accept+persist` **P95 3.6 ms**; 10-refresh RSS **160.8 MiB** (idle+GC **162.7 MiB**, V8 heap **37.4 MiB**); incremental snapshot **82.2 KiB** (**95.9%** smaller, **1–2 ms**); stored page **P95 0.3 ms**; HTTP send **P95 14.8–18.6 ms**; event -> SSE **P95 6.9–8.1 ms** |
+| 100k-message resident store (`scripts/bench.ts 100000 --resident --incremental --search`) | 100,000 messages, 10 incremental refreshes, 300 HTTP sends, 300 SSE deliveries, 3,000 receipts | Build throughput **13,338 msg/s**; `accept+persist` **P95 3.6 ms**; 10-refresh RSS **160.8 MiB** (idle+GC **162.7 MiB**, V8 heap **37.4 MiB** — down **-69.4%** from the `526.5 MiB` initial unoptimized baseline); incremental snapshot **82.2 KiB** (**95.9%** smaller, **1–2 ms**); stored page **P95 0.3 ms**; HTTP send **P95 14.8–18.6 ms**; event -> SSE **P95 6.9–8.1 ms** |
 | Cold 500-work + 102.4k-message daemon benchmark (3 cold restarts) | 102,400 messages + 500 historical works + 50 sessions + 10 rooms (3 cold runs) | Peak RSS **156.3–168.7 MiB** (post-GC **138.2–143.9 MiB**); unchanged incremental snapshot **2.15–2.59 ms** median |
+| Crash recovery, revocation & live multi-host E2E | Dual-instance isolated self-bootstrap (`SIGKILL` recovery + revocation probes) + live 4-call multi-host blind-review run | `SIGKILL` crash recovery **189.9 ms** (**0** duplicate dispatches, **0** lost state; `168 ms` on Node 24 residency audit); instant revocation **2.98 ms** (**0** leaks); live 4-call multi-host E2E **52 s** with **0 retries** (`61,008` tokens) |
 | Live daemon end-to-end telemetry | Sustained interactive HTTP + SQLite + SSE + 45-message UI burst + FTS5 search + Ask Aside | Peak RSS **181.3 MiB**; HTTP **P95 2.07 ms**; `POST + SQLite + SSE` roundtrip **P95 5.37 ms**; 45-burst UI render **P95 45.7–48.0 ms**; search **P95 4.30 ms**; Ask Aside **P95 3.14 ms** |
 | Progressive context supply budget | Single-step scoped worker tool catalog + paginated diffs | Scoped worker tool schema **8.4 KiB** (`<= 9 KiB`, vs `20.0 KiB` untrimmed); large worktree diff summary **< 4 KiB** with UTF-8-safe `<= 14 KiB` pagination |
 
@@ -25,8 +26,8 @@ Evaluated under fixed authorization boundaries, explicit original reading, and i
 
 | Cohort | Design | Measured Outcome |
 | --- | --- | --- |
-| **Set A (Capability Decomposition)** | 32 pre-registered primary tasks across 6 task families + 7 structural controls | Combined individual + team RSI achieved **32/32** formal deliveries vs **16/32** for fixed team baseline; **7/7** structural controls passed |
-| **Set B (Held-Out Paired Comparison)** | 30 independent held-out tasks (paired runs, evaluated at task level without inflating `N`) | **30/30** paired wins for the combined system with **26.4% fewer model calls** (first run missed 1 task due to a recorded harness condition; re-verified after single-item repair, both recorded transparently) |
+| **Set A (Capability Decomposition)** | 32 pre-registered primary tasks across 6 task families + 7 structural controls | Combined individual + team RSI achieved **32/32** formal deliveries vs **8/32** for strong single-model baseline and **16/32** for fixed multi-agent team baseline; **7/7** structural controls passed |
+| **Set B (Held-Out Paired Comparison)** | 30 independent held-out tasks (paired runs, evaluated at task level without inflating `N`) | **30/30** paired wins for the combined system with **-26.4%** overall model calls (`212 → 156`) and **-66.7%** single-file calls (first run missed 1 task due to a recorded harness condition; re-verified after single-item repair, both recorded transparently) |
 
 ## Memory and Governance
 

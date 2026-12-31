@@ -476,19 +476,34 @@ export function buildDenyDefaultSeatbeltProfile(nodeBin: string): string {
 }
 
 function buildLinuxBwrapArgs(nodeBin: string): string[] {
+  const realBin = safeRealpath(nodeBin);
   const args = [
-    "--unshare-all", "--unshare-net", "--die-with-parent", "--new-session",
-    "--tmpfs", "/", "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", "--ro-bind", "/usr", "/usr",
+    "--unshare-all", "--unshare-pid", "--unshare-ipc", "--unshare-net",
+    "--cap-drop", "ALL", "--die-with-parent", "--new-session",
+    "--tmpfs", "/", "--proc", "/proc", "--dev", "/dev", "--dir", "/tmp",
   ];
-  for (const name of ["bin", "sbin", "lib", "lib32", "lib64"]) {
+  for (const name of ["lib", "lib32", "lib64"]) {
     const top = `/${name}`;
     if (!existsSync(top)) continue;
     const st = lstatSync(top);
     if (st.isSymbolicLink()) args.push("--symlink", readlinkSync(top), top);
     else if (st.isDirectory()) args.push("--ro-bind", top, top);
   }
-  for (const root of resolveNodeRuntimeRoots(nodeBin)) {
-    if (!root.startsWith("/usr/") && root !== "/usr" && existsSync(root)) args.push("--ro-bind", root, root);
+  for (const dir of ["/usr/lib", "/usr/lib32", "/usr/lib64", "/usr/share"]) {
+    if (existsSync(dir)) args.push("--ro-bind", dir, dir);
+  }
+  if (existsSync("/etc/ld.so.cache")) {
+    args.push("--ro-bind", "/etc/ld.so.cache", "/etc/ld.so.cache");
+  }
+  // Bind only the exact Node binary (and sibling lib/ for custom Node installations) —
+  // never expose /bin, /sbin, /usr/bin, /etc/passwd, or writable /tmp inside fs:"none" guards.
+  args.push("--ro-bind", realBin, realBin);
+  if (nodeBin !== realBin && existsSync(nodeBin)) {
+    args.push("--ro-bind", nodeBin, nodeBin);
+  }
+  const siblingLib = safeRealpath(resolve(realBin, "..", "..", "lib"));
+  if (!siblingLib.startsWith("/usr/lib") && siblingLib !== "/lib" && existsSync(siblingLib)) {
+    args.push("--ro-bind", siblingLib, siblingLib);
   }
   args.push("--chdir", "/tmp", "--remount-ro", "/");
   return args;

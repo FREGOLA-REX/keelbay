@@ -321,7 +321,7 @@ async function main() {
     cpuSeconds: 2,
   });
   const p4Json = tryParseJson(p4Raw.stdout);
-  const p4ExpectedCodes = ["EPERM", "EACCES"];
+  const p4ExpectedCodes = process.platform === "darwin" ? ["EPERM", "EACCES"] : ["EPERM", "EACCES", "ENOENT"];
   const probe4 = {
     name: "fork_child",
     syscallExpectedBlock: p4ExpectedCodes,

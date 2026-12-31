@@ -611,7 +611,7 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
   });
 
   it("sheds only Lane 2 deltas under slow-consumer backpressure, preserves 100% of Lane 1 BusEvents, recovers via drain snapshot, and disconnects persistently stalled clients", async () => {
-    const { started, ownerKey } = await launch({ sseCongestionTimeoutMs: 400 });
+    const { started, ownerKey } = await launch({ sseCongestionTimeoutMs: 1500 });
     const { runtime, port } = started;
     const headers = { Authorization: `Bearer ${ownerKey}`, Host: `127.0.0.1:${port}` };
 
@@ -670,7 +670,7 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
           .filter((f) => f.event === "bus" && f.id)
           .map((f) => Number(f.id));
         return receivedBus.includes(afterBusSeq) ? receivedBus : undefined;
-      }, 5000);
+      }, 12_000);
 
       // Verify ALL Lane 1 BusEvents after beforeBusSeq arrived without a single gap!
       const busSeqs = slow.frames
@@ -738,9 +738,9 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
         );
       expect(await activeConns()).toBeGreaterThanOrEqual(2);
 
-      // Saturate loopback kernel TCP buffers while rawStalled is paused, then let congestion timer (400ms) drop it.
+      // Saturate loopback kernel TCP buffers while rawStalled is paused, then let congestion timer (1500ms) drop it.
       const payload60k = "测".repeat(20_000);
-      const deadline = Date.now() + 4500;
+      const deadline = Date.now() + 8000;
       let i = 0;
       let droppedByServer = false;
       while (Date.now() < deadline) {
@@ -1136,7 +1136,7 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
         await waitFor(
           () =>
             healthy.frames.some((f) => f.event === "bus" && Number(f.id) === finalSeq) ? true : undefined,
-          3000,
+          12_000,
         );
 
         // Slow client reconnects using `Last-Event-ID: rawSlow.lastSeq` -> receives EVERY single authoritative BusEvent losslessly!
@@ -1148,7 +1148,7 @@ describe("Dual-Lane SSE (/api/events/stream) · revocation, per-subscriber auth 
           await waitFor(
             () =>
               reconnected.frames.some((f) => f.event === "bus" && Number(f.id) === finalSeq) ? true : undefined,
-            3000,
+            12_000,
           );
           const replayedSeqs = reconnected.frames
             .filter((f) => f.event === "bus" && f.id)

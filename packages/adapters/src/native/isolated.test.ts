@@ -26,7 +26,8 @@ it.runIf(process.platform === "darwin")("enforces file, process and sibling-sess
         join(homedir(), "Library/Keychains/login.keychain-db"),
       ]) {
         const probe = target === homedir() ? "readdirSync" : "statSync";
-        const script = `const fs=require('node:fs'); try { fs.${probe}(${JSON.stringify(target)}); process.exit(3); } catch (e) { process.exit(e && (e.code === 'EACCES' || e.code === 'EPERM') ? 0 : 4); }`;
+        const allowMissing = !existsSync(target);
+        const script = `const fs=require('node:fs'); try { fs.${probe}(${JSON.stringify(target)}); process.exit(3); } catch (e) { process.exit(e && (e.code === 'EACCES' || e.code === 'EPERM' || (${allowMissing} && e.code === 'ENOENT')) ? 0 : 4); }`;
         expect(run(script).status, target).toBe(0);
       }
       expect(run("require('node:fs').writeFileSync('changed','forbidden')").status).not.toBe(0);
@@ -72,9 +73,10 @@ it.runIf(process.platform === "darwin")("v1.1.1-check runs real Seatbelt Codex, 
     ];
     for (const target of secrets) {
       const probe = target === homedir() ? "readdirSync" : "statSync";
+      const allowMissing = !existsSync(target);
       const denied = run(node, seatbelt(node, root, true), [
         "-e",
-        `const fs=require('node:fs'); try { fs.${probe}(${JSON.stringify(target)}); process.exit(3); } catch (e) { process.exit(e && (e.code === 'EPERM' || e.code === 'EACCES') ? 0 : 4); }`,
+        `const fs=require('node:fs'); try { fs.${probe}(${JSON.stringify(target)}); process.exit(3); } catch (e) { process.exit(e && (e.code === 'EPERM' || e.code === 'EACCES' || (${allowMissing} && e.code === 'ENOENT')) ? 0 : 4); }`,
       ]);
       expect(denied.status).toBe(0);
     }

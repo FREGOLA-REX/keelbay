@@ -119,8 +119,8 @@
   <!-- Negative Control Callout -->
   <rect x="54" y="458" width="394" height="36" rx="10" fill="#fbf7f1" stroke="#e4dacb"/>
   <text x="70" y="480" class="f-sans" font-size="12" font-weight="600" fill="#323a3e">Unrelated-Room Negative Controls</text>
-  <rect x="318" y="465" width="118" height="22" rx="7" fill="#e8efe9" stroke="#bfd6c5"/>
-  <text x="377" y="480" text-anchor="middle" class="f-mono" font-size="11.5" font-weight="700" fill="#24533d">0 false positives</text>
+  <rect x="302" y="465" width="136" height="22" rx="7" fill="#e8efe9" stroke="#bfd6c5"/>
+  <text x="370" y="480" text-anchor="middle" class="f-mono" font-size="11.5" font-weight="700" fill="#24533d">0 false positives</text>
 
   <!-- CARD 4 (Bottom-Right, Light): Local-First Resource & Runtime Moat -->
   <g filter="url(#bShadow)">
@@ -129,15 +129,15 @@
   <text x="512" y="326" class="f-sans" font-size="15" font-weight="700" fill="#22282b">Local-First Speed &amp; Memory Moat</text>
   <text x="512" y="344" class="f-sans" font-size="11.5" fill="#687075">100k messages + 500 works · pure native TypeScript (0 frameworks)</text>
 
-  <!-- RSS Comparison Bars -->
-  <text x="512" y="370" class="f-sans" font-size="11.5" fill="#687075">Typical Electron workspace</text>
-  <text x="906" y="370" text-anchor="end" class="f-mono" font-size="11.5" fill="#70787d">1,500+ MiB RSS</text>
+  <!-- RSS Comparison Bars (Self-Measured Cold/Hot Optimization) -->
+  <text x="512" y="370" class="f-sans" font-size="11.5" fill="#687075">Initial unoptimized baseline</text>
+  <text x="906" y="370" text-anchor="end" class="f-mono" font-size="11.5" fill="#70787d">526.5 MiB RSS</text>
   <rect x="512" y="376" width="394" height="10" rx="5" fill="#d7d2ca"/>
 
   <text x="512" y="404" class="f-sans" font-size="12" font-weight="700" fill="#22282b">Keelbay (100k messages)</text>
-  <text x="906" y="404" text-anchor="end" class="f-mono" font-size="12" font-weight="700" fill="#b85627">161 MiB RSS (~9× lighter)</text>
+  <text x="906" y="404" text-anchor="end" class="f-mono" font-size="12" font-weight="700" fill="#b85627">161 MiB RSS (-69.4%)</text>
   <rect x="512" y="410" width="394" height="12" rx="6" fill="#f1ebe2"/>
-  <rect x="512" y="410" width="44" height="12" rx="6" fill="url(#bTerra)"/>
+  <rect x="512" y="410" width="121" height="12" rx="6" fill="url(#bTerra)"/>
 
   <!-- 4 Runtime Proof Pills -->
   <rect x="512" y="434" width="191" height="28" rx="8" fill="#fbf7f1" stroke="#e4dacb"/>
@@ -145,11 +145,11 @@
   <text x="692" y="452" text-anchor="end" class="f-sans" font-size="11" fill="#687075">HTTP P95</text>
 
   <rect x="715" y="434" width="191" height="28" rx="8" fill="#fbf7f1" stroke="#e4dacb"/>
-  <text x="727" y="452" class="f-mono" font-size="11.5" font-weight="700" fill="#2a6149">33 ms</text>
+  <text x="727" y="452" class="f-mono" font-size="11.5" font-weight="700" fill="#2a6149">2.98 ms</text>
   <text x="895" y="452" text-anchor="end" class="f-sans" font-size="11" fill="#687075">Live revocation</text>
 
   <rect x="512" y="468" width="191" height="28" rx="8" fill="#fbf7f1" stroke="#e4dacb"/>
-  <text x="524" y="486" class="f-mono" font-size="11.5" font-weight="700" fill="#272e31">185 ms</text>
+  <text x="524" y="486" class="f-mono" font-size="11.5" font-weight="700" fill="#272e31">190 ms</text>
   <text x="692" y="486" text-anchor="end" class="f-sans" font-size="11" fill="#687075">SIGKILL recovery</text>
 
   <rect x="715" y="468" width="191" height="28" rx="8" fill="#fdf2eb" stroke="#efd0be"/>
