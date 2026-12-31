@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/yyfmi-dot/keelbay.git"
+    "url": "https://github.com/FREGOLA-REX/keelbay.git"
   },
   "engines": {
     "node": ">=22.13"

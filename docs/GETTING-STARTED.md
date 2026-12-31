@@ -15,7 +15,7 @@ Keelbay connects your local coding agents (**Codex**, **Claude Code**, and **Ant
 Explore the full workbench with zero API keys or host configuration:
 
 ```bash
-git clone https://github.com/yyfmi-dot/keelbay.git
+git clone https://github.com/FREGOLA-REX/keelbay.git
 cd keelbay
 npm ci
 npm run demo

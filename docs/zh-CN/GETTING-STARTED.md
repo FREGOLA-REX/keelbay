@@ -15,7 +15,7 @@ Keelbay 将你本机已有的编程 Agent（**Codex**、**Claude Code** 与 **An
 无需任何 API Key 或宿主登录配置，即可体验完整工作台：
 
 ```bash
-git clone https://github.com/yyfmi-dot/keelbay.git
+git clone https://github.com/FREGOLA-REX/keelbay.git
 cd keelbay
 npm ci
 npm run demo

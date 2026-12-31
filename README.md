@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/yyfmi-dot/keelbay/actions/workflows/ci.yml"><img src="https://github.com/yyfmi-dot/keelbay/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/FREGOLA-REX/keelbay/actions/workflows/ci.yml"><img src="https://github.com/FREGOLA-REX/keelbay/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <img src="https://img.shields.io/badge/version-1.1.1-d87243" alt="Keelbay 1.1.1">
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2022.13-45977e?logo=nodedotjs&logoColor=white" alt="Node 22.13 or later">
   <img src="https://img.shields.io/badge/TypeScript-strict-5887b7?logo=typescript&logoColor=white" alt="TypeScript strict">
@@ -46,7 +46,7 @@ Codex implemented the patch in one terminal. Claude Code reviewed it in another.
 Requires **macOS or Linux** and **Node.js 22.13+** (Node 24 recommended). Try the full workbench immediately with zero API keys or account setup — preloaded with a real local Git worktree diff, blind review verdict, grounded Ask Aside, and live Adopt/Withdraw learning proposals:
 
 ```bash
-git clone https://github.com/yyfmi-dot/keelbay.git
+git clone https://github.com/FREGOLA-REX/keelbay.git
 cd keelbay
 npm ci
 npm run demo

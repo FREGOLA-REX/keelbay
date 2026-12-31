@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/yyfmi-dot/keelbay/actions/workflows/ci.yml"><img src="https://github.com/yyfmi-dot/keelbay/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/FREGOLA-REX/keelbay/actions/workflows/ci.yml"><img src="https://github.com/FREGOLA-REX/keelbay/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
   <img src="https://img.shields.io/badge/version-1.1.1-d87243" alt="Keelbay 1.1.1">
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2022.13-45977e?logo=nodedotjs&logoColor=white" alt="Node 22.13 及以上">
   <img src="https://img.shields.io/badge/TypeScript-strict-5887b7?logo=typescript&logoColor=white" alt="TypeScript strict">
@@ -46,7 +46,7 @@ Codex 在一个终端改完了补丁，Claude Code 在另一个终端做了盲�
 需要 **macOS 或 Linux** 以及 **Node.js 22.13+**（推荐 Node 24）。无需任何 API Key 或账号配置即可立即体验完整工作台——内置真实本地 Git Worktree Diff、独立盲审裁决、带原件引用的只读旁问以及可交互的采用/撤回学习提案：
 
 ```bash
-git clone https://github.com/yyfmi-dot/keelbay.git
+git clone https://github.com/FREGOLA-REX/keelbay.git
 cd keelbay
 npm ci
 npm run demo

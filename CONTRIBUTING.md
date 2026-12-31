@@ -7,7 +7,7 @@ Thank you for considering contributing to Keelbay!
 Requires **macOS or Linux** and **Node.js 22.13+** (Node 24 recommended).
 
 ```bash
-git clone https://github.com/yyfmi-dot/keelbay.git
+git clone https://github.com/FREGOLA-REX/keelbay.git
 cd keelbay
 npm ci
 npm run demo
